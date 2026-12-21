@@ -40,22 +40,12 @@
 </script>
 <meta name="theme-color" content="#07070b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236d28d9'/><stop offset='1' stop-color='%2322d3ee'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='%2307070b'/><path d='M14 50 L32 12 L50 50' stroke='url(%23g)' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/type/p500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/prisma-arcova.webp" as="image">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="arc.css">
-<link rel="stylesheet" href="arch3d.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="contact.css">
 </head>
-<body class="is-loading">
-
-<!-- Loader -->
-<div class="loader" aria-hidden="true">
-  <div class="loader__brand"><span>A</span><span>r</span><span>c</span><span>o</span><span>v</span><span>a</span></div>
-  <div class="loader__count"><span class="loader__num">0</span>%</div>
-  <div class="loader__bar"><i></i></div>
-</div>
+<body>
 
 <!-- Cursor -->
 <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
@@ -69,6 +59,7 @@
     <a href="#studio" class="link-roll"><span data-i18n="nav.studio" data-text="Studio">Studio</span></a>
     <a href="#services" class="link-roll"><span data-i18n="nav.services" data-text="Services">Services</span></a>
     <a href="#why" class="link-roll"><span data-i18n="nav.why" data-text="Why us">Why us</span></a>
+    <a href="/alo-bot/" data-product-link class="link-roll"><span data-text="Aló Bot">Aló Bot</span></a>
     <a href="#clients" class="link-roll"><span data-i18n="nav.clients" data-text="Clients">Clients</span></a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es">ES</button><span>/</span><button data-lang="en">EN</button></div>
@@ -77,7 +68,7 @@
 </header>
 
 <div class="menu" aria-hidden="true">
-  <a href="#studio" data-i18n="nav.studio">Studio</a><a href="#services" data-i18n="nav.services">Services</a><a href="#why" data-i18n="nav.why">Why us</a><a href="#clients" data-i18n="nav.clients">Clients</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+  <a href="#studio" data-i18n="nav.studio">Studio</a><a href="#services" data-i18n="nav.services">Services</a><a href="#why" data-i18n="nav.why">Why us</a><a href="/alo-bot/" data-product-link>Aló Bot</a><a href="#clients" data-i18n="nav.clients">Clients</a><a href="#contact" data-i18n="nav.contact">Contact</a>
   <div class="lang lang--menu" role="group" aria-label="Idioma / Language"><button data-lang="es">Español</button><span>/</span><button data-lang="en">English</button></div>
 </div>
 
@@ -85,29 +76,28 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="aurora" aria-hidden="true">
-      <div class="aurora__blob b1"></div><div class="aurora__blob b2"></div><div class="aurora__blob b3"></div><div class="aurora__blob b4"></div>
-    </div>
-    <img class="hero__glass" src="assets/glass.webp" alt="" aria-hidden="true">
-    <div class="arch3d" aria-hidden="true"></div>
-
+    <div class="aurora" aria-hidden="true"></div>
     <div class="hero__top">
       <p class="mono" data-i18n="hero.eyebrow">Estudio creativo · Santo Domingo, RD</p>
       <p class="mono hero__tags">Brand · Digital · Experience · Technology</p>
     </div>
 
+    <div class="hero__scene">
     <h1 class="hero__title">
       <span class="line"><span data-i18n="hero.l1">Building</span></span>
       <span class="line"><span data-i18n-html="hero.l2">brands<em>.</em></span></span>
       <span class="line line--indent"><span data-i18n="hero.l3">Creating</span></span>
       <span class="line"><span class="grad" data-i18n="hero.l4">experiences.</span></span>
     </h1>
-
+    <div class="hero__object" aria-hidden="true">
+      <img class="hero__glass" width="1800" height="1800" src="assets/prisma-arcova.webp" alt="" fetchpriority="high">
+    </div>
+    </div>
     <div class="hero__bottom">
-      <p class="hero__lead" data-i18n="hero.lead">Estudio creativo multidisciplinario. Estrategia, diseño y tecnología para construir marcas que se ven, se usan y se recuerdan.</p>
-      <div class="hero__meta">
-        <p class="mono" data-i18n-html="loc">Santo Domingo,<br>República Dominicana</p>
-        <a href="#studio" class="scroll-cue" aria-label="Scroll"><span>Scroll</span><i></i></a>
+      <p class="hero__lead" data-i18n="hero.lead">Diseñamos identidades, sitios web y experiencias digitales. Conectamos tus procesos con automatización e inteligencia artificial.</p>
+      <div class="hero__actions">
+        <a href="#contact" class="hero__cta"><span data-i18n="hero.contact">Cuéntanos tu proyecto</span> <span aria-hidden="true">↗</span></a>
+        <a href="#services" class="link-u"><span data-i18n="hero.services">Ver servicios</span> <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -119,9 +109,6 @@
       <span>Brand</span><b>✦</b><span class="o">Digital</span><b>✦</b><span>Experience</span><b>✦</b><span class="o">Technology</span><b>✦</b><span>AI</span><b>✦</b>
     </div>
   </section>
-
-  <!-- ARC: vision → reality (built by arc.js) -->
-  <section class="arc" id="arc" aria-label="Visión a realidad"></section>
 
   <!-- STUDIO -->
   <section class="studio" id="studio">
@@ -204,6 +191,7 @@
         <div class="svc__body"><div><p data-i18n="svc.5">Inteligencia artificial · Automatización · Business Intelligence · Optimización de procesos · Agentes y chatbots de WhatsApp · Soluciones digitales</p></div></div>
       </li>
     </ul>
+    <a class="voice-demo" href="/alo-bot/" data-product-link><span data-i18n="svc.voice">Aló Bot · Prueba nuestro asistente de voz para imprentas</span> <span aria-hidden="true">↗</span></a>
     <div class="svc__float" aria-hidden="true"><img alt=""></div>
   </section>
 
@@ -277,6 +265,7 @@
     <div class="aurora aurora--contact" aria-hidden="true">
       <div class="aurora__blob b1"></div><div class="aurora__blob b2"></div><div class="aurora__blob b3"></div>
     </div>
+    <div class="contact__intro">
     <p class="eyebrow" data-i18n="eb.talk">→ Let’s talk</p>
     <a href="mailto:projects@arcovaco.com" class="contact__big" data-cursor="Escríbenos" data-i18n-cursor="cursor.write">
       <span class="line"><span data-i18n="ct.t1">Let’s build</span></span>
@@ -288,6 +277,19 @@
       <div><p class="mono">WhatsApp</p><a href="https://wa.me/18096070638" target="_blank" rel="noopener" class="link-u" data-i18n="ct.wa">Escríbenos →</a></div>
       <div><p class="mono">Social</p><a href="https://instagram.com/arcovaco.rd" target="_blank" rel="noopener" class="link-u">@arcovaco.rd</a></div>
     </div>
+    </div>
+ <form id="project-request" class="request-form" name="arcova-proyecto" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="request-title">
+  <input type="hidden" name="subject" value="Arcova · Nueva consulta de proyecto">
+  <label hidden>Deja este campo vacío<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+  <h3 id="request-title" data-i18n="form.0">Cuéntanos tu proyecto</h3>
+  <label><span data-i18n="form.1">Tu nombre</span><input name="nombre" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+  <label><span data-i18n="form.2">Correo electrónico</span><input type="email" name="email" autocomplete="email" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+  <label><span data-i18n="form.3">Empresa (opcional)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+  <label><span data-i18n="form.4">¿Qué te gustaría hacer?</span><textarea name="mensaje" rows="3" required maxlength="1800"></textarea></label>
+  <small data-i18n="form.5">Usaremos estos datos para responder a tu consulta.</small>
+  <button class="pill hero__cta" type="submit"><span data-i18n="form.6">Enviar consulta</span><span aria-hidden="true">↗</span></button>
+  <p id="request-status" role="status" tabindex="-1"></p>
+ </form>
   </section>
 </main>
 
@@ -301,13 +303,11 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/vendor/gsap-3.15.1/gsap.min.js"></script>
+<script src="assets/vendor/gsap-3.15.1/ScrollTrigger.min.js"></script>
 <script src="analytics.js"></script>
 <script src="i18n.js"></script>
+<script src="contact.js"></script>
 <script src="main.js"></script>
-<script src="arc.js"></script>
-<script type="module" src="arch3d.js"></script>
 </body>
 </html>

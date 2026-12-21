@@ -6,7 +6,8 @@
       'meta.desc': 'Estudio creativo en Santo Domingo, RD: branding, páginas web con 3D, experiencias digitales, IA y chatbots de WhatsApp. Cotiza tu proyecto con Arcova.',
       'nav.studio': 'Estudio', 'nav.services': 'Servicios', 'nav.why': 'Por qué', 'nav.clients': 'Clientes', 'nav.contact': 'Contacto', 'nav.cta': 'Hablemos',
       'hero.l1': 'Construimos', 'hero.l2': 'marcas<em>.</em>', 'hero.l3': 'Creamos', 'hero.l4': 'experiencias.',
-      'hero.lead': 'Estudio creativo multidisciplinario. Estrategia, diseño y tecnología para construir marcas que se ven, se usan y se recuerdan.',
+      'hero.lead': 'Diseñamos identidades, sitios web y experiencias digitales. Conectamos tus procesos con automatización e inteligencia artificial.',
+      'hero.contact': 'Cuéntanos tu proyecto', 'hero.services': 'Ver servicios', 'svc.voice': 'Aló Bot · Prueba nuestro asistente de voz para imprentas',
       'loc': 'Santo Domingo,<br>República Dominicana', 'loc.flat': 'Santo Domingo, República Dominicana',
       'studio.title': 'Construimos lo que impulsa a las marcas hacia adelante.',
       'studio.p1': 'Arcova es un estudio creativo multidisciplinario que combina estrategia, diseño y tecnología para construir marcas, experiencias y soluciones que generan valor para los negocios.',
@@ -32,6 +33,13 @@
       'why.5': 'Desde la idea hasta la implementación, mantenemos una dirección central y consistente.',
       'why.t1': '¿Por qué', 'why.t2': 'Arcova?',
       'cl.t1': 'Marcas que', 'cl.t2': 'confían en nosotros.',
+      'form.0': 'Cuéntanos tu proyecto',
+      'form.1': 'Tu nombre',
+      'form.2': 'Correo electrónico',
+      'form.3': 'Empresa (opcional)',
+      'form.4': '¿Qué te gustaría hacer?',
+      'form.5': 'Usaremos estos datos para responder a tu consulta.',
+      'form.6': 'Enviar consulta',
       'eb.talk': '→ Hablemos', 'ct.t1': 'Construyamos', 'ct.t2': 'algo',
       'ct.mail': 'Correo', 'ct.phone': 'Teléfono', 'ct.wa': 'Escríbenos →', 'ft.top': 'Volver arriba ↑',
       'cursor.write': 'Escríbenos', 'cursor.hi': 'Hola',
@@ -41,7 +49,8 @@
       'meta.desc': 'Creative studio in Santo Domingo, Dominican Republic: branding, 3D websites, digital experiences, AI and WhatsApp chatbots. Get a quote from Arcova.',
       'nav.studio': 'Studio', 'nav.services': 'Services', 'nav.why': 'Why us', 'nav.clients': 'Clients', 'nav.contact': 'Contact', 'nav.cta': 'Let’s talk',
       'hero.l1': 'Building', 'hero.l2': 'brands<em>.</em>', 'hero.l3': 'Creating', 'hero.l4': 'experiences.',
-      'hero.lead': 'A multidisciplinary creative studio. Strategy, design and technology to build brands people see, use and remember.',
+      'hero.lead': 'We design brand identities, websites and digital experiences. We use AI and automation to connect the tools your team relies on.',
+      'hero.contact': 'Tell us about your project', 'hero.services': 'Our services', 'svc.voice': 'Aló Bot · Try our voice assistant for print shops',
       'loc': 'Santo Domingo,<br>Dominican Republic', 'loc.flat': 'Santo Domingo, Dominican Republic',
       'studio.title': 'We build what moves brands forward.',
       'studio.p1': 'Arcova is a multidisciplinary creative studio that combines strategy, design and technology to build brands, experiences and solutions that create value for businesses.',
@@ -67,6 +76,13 @@
       'why.5': 'From idea to implementation, we keep one central, consistent direction.',
       'why.t1': 'Why', 'why.t2': 'Arcova?',
       'cl.t1': 'Brands that', 'cl.t2': 'trust us.',
+      'form.0': 'Tell us about your project',
+      'form.1': 'Your name',
+      'form.2': 'Email address',
+      'form.3': 'Company (optional)',
+      'form.4': 'What do you have in mind?',
+      'form.5': 'We’ll use these details to respond to your inquiry.',
+      'form.6': 'Send inquiry',
       'eb.talk': '→ Let’s talk', 'ct.t1': 'Let’s build', 'ct.t2': 'something',
       'ct.mail': 'Email', 'ct.phone': 'Phone', 'ct.wa': 'Message us →', 'ft.top': 'Back to top ↑',
       'cursor.write': 'Write us', 'cursor.hi': 'Hi',
@@ -98,6 +114,9 @@
     const t = D[lang];
     document.documentElement.lang = lang;
     document.title = t['meta.title'];
+    document.querySelectorAll('[data-product-link]').forEach(link => {
+      link.href = '/alo-bot/?lang=' + lang;
+    });
     document.querySelector('meta[name="description"]')?.setAttribute('content', t['meta.desc']);
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const v = t[el.dataset.i18n]; if (v == null) return;

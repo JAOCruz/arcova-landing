@@ -45,10 +45,8 @@
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // Fallback: GSAP missing or reduced motion → show everything
-  if (!window.gsap || reduced) {
+  if (!window.gsap || !window.ScrollTrigger || reduced) {
     document.documentElement.classList.add('reduced');
-    document.body.classList.remove('is-loading');
-    $('.loader').remove();
     $$('.reveal-words .w').forEach(w => (w.style.opacity = 1));
     $$('.studio__photo-inner').forEach(p => (p.style.clipPath = 'none'));
     $$('[data-count]').forEach(n => (n.textContent = n.dataset.count));
@@ -56,22 +54,6 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
-
-  // Smooth scroll
-  let lenis;
-  if (window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      const target = id === '#top' ? 0 : $(id);
-      if (target === null) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.6 });
-    }));
-  }
 
   // Nav hide on scroll down
   const nav = $('.nav');
@@ -84,26 +66,10 @@
     }
   });
 
-  // ---------- Loader → Hero intro ----------
-  const counter = { v: 0 };
-  const num = $('.loader__num');
-  nav.classList.add('is-hidden');
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  intro
-    .to('.loader__brand span', { y: 0, duration: 1.1, stagger: 0.06 })
-    .to(counter, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(counter.v)) }, 0)
-    .to('.loader__bar i', { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, 0)
-    .to('.loader__brand span', { y: '-110%', duration: 0.8, stagger: 0.04, ease: 'expo.in' }, 1.7)
-    .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, 2.2)
-    .add(() => { document.body.classList.remove('is-loading'); $('.loader').remove(); })
-    .from('.hero__title .line > span', { yPercent: 115, rotate: 4, duration: 1.4, stagger: 0.09 }, 2.6)
-    .from('.hero__glass', { opacity: 0, scale: 0.7, rotate: -25, duration: 2.2 }, 2.5)
-    .from('.hero__top > *, .hero__lead, .hero__meta', { opacity: 0, y: 24, duration: 1.2, stagger: 0.08 }, 3)
-    .add(() => nav.classList.remove('is-hidden'), 3);
-
-  // Hero parallax on scroll
-  gsap.to('.hero__title', { yPercent: 25, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__glass', { yPercent: 40, rotate: 25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // The first frame and navigation are usable immediately, even without GSAP.
+  gsap.from('.hero__object', {opacity:.45, rotate:-6, scale:.94, duration:.75, ease:'power3.out', clearProps:'opacity,transform'});
+  gsap.from('.hero__title .line > span', {yPercent:18, opacity:.72, duration:.44, stagger:.045, ease:'power3.out', clearProps:'opacity,transform'});
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 
   // ---------- Generic reveals ----------
   $$('.big-title, .contact__big').forEach(t => {
@@ -160,7 +126,7 @@
   mk($('.marquee__track'), 1, 28);
   $$('.logos__row').forEach(r => mk(r, +r.dataset.dir, 40));
   let vel = 0;
-  if (lenis) lenis.on('scroll', e => { vel = e.velocity; });
+  ScrollTrigger.create({ onUpdate: self => { vel = self.getVelocity() / 60; } });
   gsap.ticker.add(() => {
     const boost = 1 + Math.min(Math.abs(vel) * 0.12, 5);
     const sign = vel < -0.5 ? -1 : 1;
@@ -212,8 +178,10 @@
   const ax = gsap.quickTo('.hero .aurora', 'x', { duration: 2.5, ease: 'power3.out' }), ay = gsap.quickTo('.hero .aurora', 'y', { duration: 2.5, ease: 'power3.out' });
   $('.hero').addEventListener('pointermove', e => {
     const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-    gx(nx * -60); gy(ny * -40); ax(nx * 80); ay(ny * 60);
+    gx(nx * -30); gy(ny * -22); ax(nx * 54); ay(ny * 42);
   });
+
+  $('.hero').addEventListener('pointerleave', () => { gx(0); gy(0); ax(0); ay(0); });
 
   // Services floating preview
   const fl = $('.svc__float'), flImg = $('img', fl);

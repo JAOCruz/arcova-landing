@@ -1,0 +1,13 @@
+.request-form{background:#0c0c19ba;padding:clamp(22px,3vw,44px);border-radius:28px;border:1px solid #ffffff35;box-shadow:0 15px 75px #06081c30;display:grid;gap:15px;text-align:left;min-width:0;color-scheme:dark}
+.request-form h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.035em;line-height:1.2;margin-bottom:5px}
+.request-form label{min-width:0;display:grid;gap:5px;font-size:14px;font-weight:500}
+.request-form input,.request-form textarea{width:100%;min-width:0;border-radius:12px;border:1px solid #ffffff42;background:#ffffff09;color:white;font:400 16px/1.5 var(--form-font,Pop),sans-serif;padding:10px 14px;resize:vertical}
+.request-form :is(input,textarea):focus{outline:2px solid var(--acid,#77e4fc);outline-offset:1px}
+.request-form small{color:#cccee1;font-size:13px}
+.request-form .pill{padding:14px 16px;width:100%}
+.request-form .pill:disabled{cursor:wait;opacity:.75}
+#request-status{font-size:15px;color:var(--acid,#77e4fc);margin:0}
+#request-status:empty{display:none}
+#request-status[data-kind=error]{color:#ffc5b4}
+.request-form [hidden]{display:none!important}
+.request-form .pill:hover{transform:none}

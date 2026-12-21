@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aló Bot · Asistente de voz para imprentas | Arcova</title>
+<meta name="description" content="Daniela atiende llamadas y organiza los datos para cotizar en tu imprenta. Prueba la demo de Aló Bot, creado por Arcova en Santo Domingo.">
+<meta name="theme-color" content="#080810">
+<link rel="canonical" href="https://arcovaco.com/alo-bot/">
+<meta property="og:title" content="Aló Bot · De la llamada a la ficha de cotización">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arcovaco.com/alo-bot/">
+<meta property="og:image" content="https://arcovaco.com/alo-bot/media/portada.jpg">
+<meta property="og:description" content="Conoce a Daniela, la asistente de voz de Arcova para imprentas. Prueba un pedido de ejemplo y revisa la ficha.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/colibri.png">
+<link rel="preload" as="font" href="../assets/type/p700.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/colibri.png">
+<link rel="stylesheet" href="alo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Aló Bot","url":"https://arcovaco.com/alo-bot/","serviceType":"Asistente de voz para solicitudes de cotización en imprentas","provider":{"@type":"Organization","name":"Arcova","url":"https://arcovaco.com/","email":"projects@arcovaco.com","address":{"@type":"PostalAddress","addressLocality":"Santo Domingo","addressCountry":"DO"}}}</script>
+<script defer src="../assets/vendor/gsap-3.15.1/gsap.min.js"></script>
+<script defer src="../assets/vendor/gsap-3.15.1/ScrollTrigger.min.js"></script>
+<script defer src="alo.js"></script>
+<script defer src="../analytics.js"></script>
+<link rel="stylesheet" href="../contact.css">
+<script defer src="../contact.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-1.6 1.5-.8l13 8q1.5.8 0 1.6l-13 8Q6 21.6 6 20Z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="wave" viewBox="0 0 32 24"><path d="M2 11v3M7.5 7v11M13 2v20m5.5-16v12M24 9v6m5.5-4v2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main><div id="inicio" class="opening">
+<header class="wrap">
+ <a class="wordmark" href="/" aria-label="Arcova">Arcova</a>
+ <nav aria-label="Aló Bot">
+  <a href="#demo" data-en="Interactive demo">Demo interactiva</a>
+  <a href="#equipo" data-en="How it works">Cómo funciona</a>
+  <a href="#faq" data-en="FAQ">Preguntas</a>
+ </nav>
+ <div class="tools"><div class="language"><button data-lang="es" aria-pressed="true">ES</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+ <a class="pill outline" href="#contacto"><span data-en="Let's talk">Hablemos</span><svg><use href="#arrow"/></svg></a></div>
+</header>
+
+<section class="hero wrap" aria-labelledby="brand">
+ <div class="pitch">
+  <p class="eyebrow"><svg><use href="#wave"/></svg><span data-en="AI voice assistant for print shops">Asistente de voz para imprentas</span></p>
+  <h1 id="brand">Aló <span>Bot</span></h1>
+  <h2 data-en="From a call to a quote request.">De la llamada a la ficha de cotización.</h2>
+  <p class="intro" data-en="Daniela asks about quantities, sizes and materials. Your team gets an editable brief and confirms the price and delivery date.">Daniela pregunta por cantidades, medidas y materiales. Tu equipo recibe una ficha editable y confirma el precio y la fecha de entrega.</p>
+  <div class="actions"><a class="pill filled" href="#demo"><span data-en="Try the demo">Probar la demo</span><svg><use href="#arrow"/></svg></a>
+  <button class="trailer" id="watch"><span class="play"><svg><use href="#play"/></svg></span><span data-en="Watch video">Ver video</span> <small>1:00</small></button></div>
+ </div>
+ <div class="stage">
+  <canvas id="ribbon" aria-hidden="true"></canvas>
+  <div class="model">
+   <img src="media/colibri.png" alt="Colibrí de Aló Bot con alas violetas y turquesas" width="896" height="896">
+   <video id="bot" muted loop playsinline preload="none" aria-hidden="true" poster="media/colibri.png" data-src="media/colibri.mp4"></video>
+  </div>
+  <div class="disc"></div>
+  <div class="soundbar"><button id="listen" aria-pressed="false"><svg><use href="#sound"/></svg><span data-en="Hear Daniela">Escuchar a Daniela</span><span id="meter" aria-hidden="true"></span></button>
+  <button id="motion" aria-label="Pausar animación"><svg><use href="#pause"/></svg></button></div>
+  <audio id="sample" preload="none" src="media/saludo.mp3"></audio>
+  <div id="audioText" role="status"></div>
+ </div>
+ <div class="heroFoot"><span>01 <i></i> <span data-en="Voice">Voz</span></span><span>02 <i></i> <span data-en="Details">Detalles</span></span><span>03 <i></i> <span data-en="Brief">Ficha</span></span><a href="#demo" aria-label="Demo"><svg><use href="#arrow"/></svg></a></div>
+</section>
+</div>
+<section id="demo" aria-labelledby="demoHeading">
+ <div class="wrap">
+  <div class="sectionLabel"><span>01 / 03</span><span data-en="Interactive demo">Demo interactiva</span></div>
+  <div class="lead"><h2 id="demoHeading" data-en="Place a sample order.">Hazle un pedido a Daniela.</h2>
+  <p data-en="Choose a reply to see the brief take shape. This simulation uses no microphone and sends nothing.">Elige tus respuestas y mira cómo se llena la ficha. Es una simulación sin micrófono ni envíos.</p></div>
+  <div class="playground">
+   <div class="talkbox">
+    <div class="chatTop"><img src="media/colibri.png" alt="" width="64" height="64" loading="lazy"><div><b>Daniela</b><small><s></s> <span data-en="Sample print shop">Imprenta Muestra</span></small></div><button id="reset" aria-label="Reiniciar demo" title="Reiniciar demo">↺</button></div>
+    <div id="thread" aria-live="polite" aria-atomic="true"></div>
+    <div id="choices"></div>
+    <div class="progress"><div><i></i></div><small id="step"></small></div>
+   </div>
+   <div class="receipt">
+    <div class="ticketTop"><span data-en="Quote request">Solicitud de cotización</span><b>IM–001</b></div>
+    <div class="print"><div id="mock" aria-hidden="true"><svg><use href="#wave"/></svg></div><div><strong id="number">—</strong><span id="product" data-en="Choose a product">Elige un producto</span></div></div>
+    <dl id="fields"></dl><div class="ticketFoot"><span id="state"></span><span data-en="Price pending">Precio por confirmar</span></div>
+   </div>
+  </div>
+  <noscript>Activa JavaScript para elegir un pedido o <a href="media/alo-bot.mp4" style="text-decoration:underline">ver el comercial</a>.</noscript>
+ </div>
+</section>
+<section id="equipo" class="wrap block">
+ <div class="sectionLabel"><span>02 / 03</span><span data-en="How it works">Cómo funciona</span></div>
+ <h2 class="headline" data-en="Your team has the final say.">Tu equipo tiene la última palabra.</h2>
+ <div class="explainer">
+  <div class="steps">
+   <button class="step" aria-pressed="true"><b data-en="Daniela picks up">Daniela contesta</b><span data-en="She greets callers with your shop’s name and asks for the details your team needs to prepare a quote.">Saluda con el nombre de tu imprenta y pregunta por los datos que necesitas para cotizar.</span></button>
+   <button class="step" aria-pressed="false"><b data-en="She checks the details">Aclara los detalles</b><span data-en="If a customer says “12 centimeters,” Daniela asks for width and height. She reads back the final details before hanging up.">Si el cliente dice «12 centímetros», Daniela pregunta por el ancho y el alto. Antes de colgar repasa los datos con él.</span></button>
+   <button class="step" aria-pressed="false"><b data-en="You review the brief">Revisas la ficha</b><span data-en="After the call, AI checks the request. You can edit the details, resolve open questions and decide the price and delivery date.">Al colgar, la IA revisa la solicitud. Puedes editar los campos, aclarar lo pendiente y decidir el precio y el plazo.</span></button>
+  </div>
+  <div class="diagram" aria-live="polite">
+   <div class="visual voice"><img src="media/colibri.png" alt="" loading="lazy"><q data-en="Sample Print Shop, how can we help you?">Imprenta Muestra, ¿en qué podemos servirle?</q></div>
+   <div class="visual dimensions" hidden><div><svg><use href="#wave"/></svg><b>Aló</b><span>12 cm</span><span>8 cm</span></div></div>
+   <div class="visual manage" hidden><div><small>IM–001</small><b data-en="750 labels">750 etiquetas</b><span data-en="12 × 8 cm · Adhesive vinyl">12 × 8 cm · Vinilo adhesivo</span><strong data-en="Ready for review">Por revisar</strong></div></div>
+  </div>
+ </div>
+</section>
+<section id="faq" class="wrap block">
+ <div class="sectionLabel"><span>03 / 03</span><span data-en="FAQ">Preguntas frecuentes</span></div>
+ <div class="questions"><h2 class="headline" data-en="Before the first call.">Antes del primer aló.</h2>
+ <div>
+ <details open><summary data-en="Can I try it with my own catalog?">¿Puedo probarlo con mi catálogo?</summary><p data-en="Yes. We start with one product and the questions your team asks every day. This demo covers labels and flyers.">Sí. Para el piloto elegimos un producto de tu catálogo y las preguntas que hace tu equipo a diario. En la demo puedes probar etiquetas y volantes.</p></details>
+ <details><summary data-en="Does Daniela give out prices?">¿Daniela da precios?</summary><p data-en="Your team confirms pricing, availability and delivery dates. Daniela gathers what the customer needs so you can prepare a quote.">Tu equipo confirma el precio, la disponibilidad y la entrega. Daniela recoge lo que necesita el cliente para que puedas preparar la cotización.</p></details>
+ <details><summary data-en="What happens if the customer changes their mind?">¿Qué pasa si el cliente cambia de idea?</summary><p data-en="Daniela checks the change with the caller. Your team can correct the request before quoting.">Daniela repasa el cambio con el cliente. Si queda alguna duda, tu equipo puede corregir la ficha antes de cotizar.</p></details>
+ <details><summary data-en="Is it connected to our phone line or WhatsApp?">¿Ya se conecta a mi teléfono o WhatsApp?</summary><p data-en="The pilot runs in a browser with sample requests. Phone, WhatsApp and management software integrations are scoped and quoted separately.">El piloto funciona en el navegador con solicitudes de ejemplo. La conexión a tu línea telefónica, WhatsApp o sistema de gestión se evalúa y cotiza por separado.</p></details>
+ </div></div>
+</section>
+</main><footer id="contacto"><div class="wrap">
+ <div class="contact-grid"><div class="contact-copy">
+ <svg class="endmark"><use href="#wave"/></svg>
+ <h2 data-en="Let’s try it with a product you print.">Probémoslo con algo que tú imprimes.</h2>
+ <p data-en="Tell us what you print most often and we’ll set up a demo together.">Cuéntanos qué te piden más a menudo y coordinamos una demostración.</p>
+ <div class="actions"><a class="pill outline" id="wa" href="https://wa.me/18096070638?text=Hola%2C%20Arcova.%20Me%20interesa%20probar%20Al%C3%B3%20Bot%20para%20mi%20imprenta." target="_blank" rel="noopener"><span data-en="Chat on WhatsApp">Hablar por WhatsApp</span><svg><use href="#arrow"/></svg></a>
+ <a class="email" href="mailto:projects@arcovaco.com?subject=Al%C3%B3%20Bot">projects@arcovaco.com</a></div>
+ </div>
+ <form id="demo-request" class="request-form" name="alo-bot-demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="request-title">
+  <input type="hidden" name="subject" value="Aló Bot · Nueva solicitud de demostración">
+  <label hidden>Deja este campo vacío<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+  <h3 id="request-title" data-en="Request a demo">Solicita una demo</h3>
+  <label><span data-en="Your name">Tu nombre</span><input name="nombre" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+  <label><span data-en="Email address">Correo electrónico</span><input type="email" name="email" autocomplete="email" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+  <label><span data-en="Print shop (optional)">Imprenta (opcional)</span><input name="imprenta" autocomplete="organization" maxlength="120"></label>
+  <label><span data-en="What would you like to try? (optional)">¿Qué te gustaría probar? (opcional)</span><textarea name="mensaje" rows="2" maxlength="800"></textarea></label>
+  <small data-en="Arcova will use these details to contact you about your demo.">Arcova usará estos datos para contactarte y coordinar la demo.</small>
+  <button class="pill filled" type="submit"><span data-en="Request demo">Solicitar demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <p id="request-status" role="status" tabindex="-1"></p>
+ </form>
+ </div>
+ <div class="tail"><a class="wordmark" href="/">Arcova</a><span>Santo Domingo · RD</span><a href="#inicio" data-en="Back to top ↑">Volver arriba ↑</a></div>
+</div></footer>
+<dialog id="film" aria-label="Aló Bot"><div><b>Aló Bot <span> / Arcova</span></b><button id="close" aria-label="Cerrar video">×</button></div>
+ <video id="commercial" preload="none" controls playsinline poster="media/portada.jpg" src="media/alo-bot.mp4"><track src="media/en.vtt" kind="subtitles" srclang="en" label="English"></video>
+ <a download href="media/alo-bot.mp4" data-en="Download video ↓">Descargar video ↓</a>
+</dialog>
+</body></html>
