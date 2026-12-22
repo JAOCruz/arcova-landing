@@ -185,10 +185,11 @@ function language(en){
  all('[data-en]').forEach(e=>{e.dataset.es??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.es})
  all('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===(en?'en':'es'))))
  $('#close').setAttribute('aria-label',tr('Cerrar video','Close video'))
- document.title=tr('Aló Bot · Asistente de voz para tu negocio | Arcova','Aló Bot · Voice assistant for your business | Arcova')
+ document.title=tr('Aló Bot · Voz y WhatsApp para tu negocio | Arcova','Aló Bot · Voice and WhatsApp for your business | Arcova')
  $('#wa').href='https://wa.me/18096070638?text='+encodeURIComponent(tr('Hola, Arcova. Me gustaría coordinar una reunión para probar Aló Bot en vivo.','Hi Arcova, I’d like to schedule a live demo of Aló Bot.'))
  window.dispatchEvent(new Event('arcova:lang'))
  build();motionLabel()
+ document.dispatchEvent(new Event('alo-language'))
 }
 all('[data-lang]').forEach(b=>b.onclick=()=>{
  language(b.dataset.lang==='en')

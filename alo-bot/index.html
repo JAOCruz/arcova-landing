@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aló Bot · Asistente de voz para tu negocio | Arcova</title>
-<meta name="description" content="Descubre cómo Daniela recoge solicitudes de citas, pedidos y cotizaciones. Prueba Aló Bot, el asistente de voz de Arcova en Santo Domingo.">
+<title>Aló Bot · Voz y WhatsApp para tu negocio | Arcova</title>
+<meta name="description" content="Descubre cómo Daniela recoge solicitudes de citas, pedidos y cotizaciones. Prueba Aló Bot, el asistente de voz y WhatsApp de Arcova en Santo Domingo.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://arcovaco.com/alo-bot/">
 <meta property="og:title" content="Aló Bot · Tu negocio siempre contesta">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arcovaco.com/alo-bot/">
 <meta property="og:image" content="https://arcovaco.com/alo-bot/media/alo-social.jpg">
-<meta property="og:description" content="Descubre cómo atendería Daniela en tu negocio. Escucha una llamada de ejemplo y mira cómo se completa la ficha.">
+<meta property="og:description" content="Descubre cómo atendería Daniela en tu negocio. Escucha una llamada o prueba un pedido simulado por WhatsApp.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/avatar.png">
 <link rel="preload" as="font" href="../assets/type/p800.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="alo.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Aló Bot","url":"https://arcovaco.com/alo-bot/","serviceType":"Asistente de voz para citas, pedidos y cotizaciones","provider":{"@type":"Organization","name":"Arcova","url":"https://arcovaco.com/","email":"projects@arcovaco.com","address":{"@type":"PostalAddress","addressLocality":"Santo Domingo","addressCountry":"DO"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Aló Bot","url":"https://arcovaco.com/alo-bot/","serviceType":"Asistente de voz y WhatsApp para citas, pedidos y cotizaciones","provider":{"@type":"Organization","name":"Arcova","url":"https://arcovaco.com/","email":"projects@arcovaco.com","address":{"@type":"PostalAddress","addressLocality":"Santo Domingo","addressCountry":"DO"}}}</script>
 <script defer src="../assets/vendor/gsap-3.15.1/gsap.min.js"></script>
 <script defer src="../assets/vendor/gsap-3.15.1/ScrollTrigger.min.js"></script>
 <link rel="stylesheet" href="agua.css">
+<link rel="stylesheet" href="chat.css">
 <script defer src="agua.js"></script>
 <script defer src="alo.js"></script>
+<script defer src="chat.js"></script>
 <script defer src="../analytics.js"></script>
 <link rel="stylesheet" href="../contact.css">
 <script defer src="../contact.js"></script>
@@ -37,11 +39,12 @@
 <main>
 <div class="opening" id="inicio">
  <header class="wide">
-  <a class="wordmark" href="/">Aló Bot <span data-en="by Arcova">por Arcova</span></a>
+  <a class="wordmark" href="https://arcovaco.com/">Aló Bot <span data-en="by Arcova">por Arcova</span></a>
   <nav aria-label="Aló Bot">
    <a href="#funciones" data-en="Features">Funciones</a>
    <a href="#demo" data-en="Guided demo">Demo guiada</a>
-   <a href="#equipo" data-en="FAQ">Preguntas</a>
+   <a href="#whatsapp">WhatsApp</a>
+   <a href="#planes" data-en="Plans">Planes</a>
   </nav>
   <div class="tools">
    <div class="language"><button data-lang="es" aria-pressed="true">ES</button>/<button data-lang="en" aria-pressed="false">EN</button></div>
@@ -50,11 +53,11 @@
  </header>
  <section class="hero wide">
   <div class="pitch">
-   <h1><span data-en="Your calls">Tu negocio</span> <span data-en="always get">siempre</span> <span data-en="answered.">contesta.</span></h1>
-   <p data-en="An AI voice assistant that takes calls and organizes bookings, orders and quote requests for your team.">Tu asistente de voz con IA atiende llamadas y organiza las solicitudes de citas, pedidos y cotizaciones.</p>
+   <h1><span data-en="Always">Tu negocio</span> <span data-en="here to">siempre</span> <span data-en="answer.">contesta.</span></h1>
+   <p data-en="Daniela answers calls and WhatsApp messages, organizing bookings, orders and quote requests for your team.">Daniela atiende llamadas y mensajes de WhatsApp. Tu equipo recibe las citas, pedidos y solicitudes de cotización en orden.</p>
    <div class="ctas">
     <a class="try" data-open="" href="#demo"><svg><use href="#wave"/></svg> <span data-en="Play demo">Escuchar demo</span></a>
-    <button id="watch"><svg><use href="#play"/></svg><span data-en="Print shop video">Video de imprenta</span></button>
+    <a class="chatLaunch" href="#whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a9 9 0 1 1 4 4l-6 2zM8 12h.2M12 12h.2M16 12h.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-en="Try chat">Probar chat</span></a>
    </div>
   </div>
   <div class="ocean">
@@ -107,7 +110,7 @@
    <a href="#demo" data-open="farmacia"><span data-en="Hear an order">Escuchar un pedido</span> <svg><use href="#arrow"/></svg></a>
    </div>
   </article>
-  <article class="feature private opuesta">
+  <article id="linea-privada" class="feature private opuesta">
    <div class="illustration" aria-hidden="true">
     <img class="armStill" width="1792" height="504" src="media/arm-privada.webp" loading="lazy" alt="">
     <canvas width="1792" height="504"></canvas>
@@ -169,16 +172,85 @@
    <p data-en="Request a meeting with Arcova. We’ll arrange a time for you to try Aló Bot with a call from your industry.">Coordina una reunión con Arcova y prueba Aló Bot con una llamada típica de tu negocio.</p></div>
    <a class="try meeting" href="#contacto"><span data-en="Request a live demo">Solicitar demo en vivo</span> <svg><use href="#arrow"/></svg></a>
   </div>
+    <button id="watch"><svg><use href="#play"/></svg><span data-en="Print shop video">Video de imprenta</span></button>
   <noscript><a href="media/llamadas/restaurante.mp3">Escuchar llamada de restaurante ↗</a></noscript>
  </div>
 </section>
+<section id="whatsapp" aria-labelledby="chatTitle">
+ <div class="wrap chatLayout">
+  <div class="chatIntro">
+   <span class="eyebrow">02 &nbsp; / &nbsp; WhatsApp</span>
+   <h2 id="chatTitle" data-en="A change of plans?">¿Cambió el pedido?</h2>
+   <p data-en="Try ordering labels at a print shop. Change the quantity and see what Daniela keeps for the team.">Prueba pedir etiquetas en una imprenta. Cambia la cantidad y mira qué datos conserva Daniela para el equipo.</p>
+   <div class="orderSlip">
+    <b data-en="For the team">Para el equipo</b>
+    <dl id="briefChat"></dl>
+   </div>
+   <a class="chatJump" href="#planes" data-en="WhatsApp plans ↓">Ver planes de WhatsApp ↓</a>
+  </div>
+  <div class="chatBox">
+   <div class="chatHead"><img width="48" height="48" alt="" src="media/avatar.png"><div><b>Daniela</b><small data-en="Sample print shop · Simulation">Imprenta Muestra · Simulación</small></div>
+   <button type="button" id="resetChat" data-en="Restart">Reiniciar</button></div>
+   <div id="threadChat" aria-live="polite"></div>
+   <div id="chatChoices"></div>
+   <small data-en="Guided demo. No messages are sent.">Demo guiada. No se envían mensajes.</small>
+  </div>
+ </div>
+</section>
+<section id="planes" class="wrap" aria-labelledby="plansTitle">
+ <span class="eyebrow" data-en="Plans · Dominican Republic">Planes · República Dominicana</span>
+ <h2 id="plansTitle" data-en="How can Daniela help?">¿Qué necesita tu negocio?</h2>
+ <p data-en="Choose how you’d like Daniela to serve your customers.">Elige por dónde quieres que Daniela atienda a tus clientes.</p>
+ <div class="channels" role="group" aria-labelledby="plansTitle">
+  <button type="button" aria-pressed="true" aria-controls="chatPlans">WhatsApp</button>
+  <button type="button" aria-pressed="false" aria-controls="voicePlans" data-en="Calls">Llamadas</button>
+ </div>
+ <div id="chatPlans">
+ <div class="chatTiers">
+<article><h3 data-en="Essential">Esencial</h3><p data-en="For everyday questions.">Para las preguntas de todos los días.</p>
+<strong>RD$2,900 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$7,500">Configuración RD$7,500</small>
+<ul><li data-en="1,000 AI replies per month">1,000 respuestas de IA al mes</li><li data-en="Frequently asked questions">Preguntas frecuentes</li><li data-en="One workflow, such as booking requests">Un flujo, como solicitar una cita</li></ul>
+<a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
+<article><h3 data-en="Pro">Pro</h3><p data-en="For orders with multiple options.">Para pedidos con varias opciones.</p>
+<strong>RD$6,900 <small data-en="/ month">/ mes</small></strong><small data-en="Setup from RD$25,000">Configuración desde RD$25,000</small>
+<ul><li data-en="3,000 AI replies per month">3,000 respuestas de IA al mes</li><li data-en="Catalog with sizes and variants">Catálogo con tamaños y variantes</li><li data-en="Up to three workflows and a standard dashboard">Hasta tres flujos y panel estándar</li></ul>
+<a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
+<article><h3 data-en="Enterprise">Empresarial</h3><p data-en="For workflows unique to your team.">Para procesos propios de tu equipo.</p>
+<strong data-en="Custom">A medida</strong><small data-en="Setup and monthly fee by quote">Configuración y mensualidad a cotizar</small>
+<ul><li data-en="Custom usage allowance">Volumen según tu operación</li><li data-en="Custom dashboard and user roles">Panel y permisos por rol</li><li data-en="Custom documents and integrations">Documentos e integraciones a medida</li></ul>
+<a class="meeting" href="#contacto" data-en="Schedule a meeting ↗">Agendar reunión ↗</a></article>
+ </div>
+ <p class="chatTerms" data-en="Indicative WhatsApp pricing in Dominican pesos. Additional replies, billable Meta templates and voice service are quoted separately.">Precios orientativos de WhatsApp en pesos dominicanos. Las respuestas adicionales, las plantillas de pago de Meta y el servicio de voz se cotizan aparte.</p>
+ </div>
+ <div id="voicePlans" hidden>
+ <div class="chatTiers">
+ <article><h3 data-en="Essential">Esencial</h3><p data-en="About 60 calls a month.">Unas 60 llamadas al mes.</p>
+ <strong>RD$5,300 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$29,500">Configuración RD$29,500</small>
+ <ul><li data-en="150 minutes a month">150 minutos al mes</li><li data-en="Up to 40 products or services">Hasta 40 productos o servicios</li><li data-en="Spanish support">Atención en español</li></ul>
+ <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
+ <article><h3 data-en="Plus">Plus</h3><p data-en="About 140 calls a month.">Unas 140 llamadas al mes.</p>
+ <strong>RD$10,400 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$49,800">Configuración RD$49,800</small>
+ <ul><li data-en="350 minutes a month">350 minutos al mes</li><li data-en="Up to 100 products or services">Hasta 100 productos o servicios</li><li data-en="One module of your choice, such as scheduling">Un módulo a elegir, como Agenda</li></ul>
+ <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
+ <article><h3 data-en="Standard">Estándar</h3><p data-en="About 320 calls a month.">Unas 320 llamadas al mes.</p>
+ <strong>RD$19,300 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$49,800">Configuración RD$49,800</small>
+ <ul><li data-en="800 minutes a month">800 minutos al mes</li><li data-en="Up to 250 products or services">Hasta 250 productos o servicios</li><li data-en="Scheduling and orders in English and Spanish">Agenda y pedidos en español e inglés</li></ul>
+ <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
+ </div>
+ <div class="volume"><b data-en="High volume">Alto volumen</b><span data-en="2,200 minutes · Up to 3 agents">2,200 minutos · Hasta 3 agentes</span><strong data-en="RD$50,500 / month">RD$50,500 / mes</strong><small data-en="Setup from RD$118,400">Configuración desde RD$118,400</small><a class="meeting" href="#contacto" data-en="Contact us ↗">Consultar ↗</a></div>
+ <p class="chatTerms" data-en="Estimates in Dominican pesos before ITBIS. Call counts assume 2.5 minutes per call. Module setup is quoted separately.">Precios aproximados en pesos dominicanos antes de ITBIS. Estimamos 2.5 minutos por llamada. La configuración de módulos se cotiza aparte.</p>
+ </div>
+ <a class="both" href="#contacto"><span data-en="Want both channels?">¿Quieres ambos canales?</span> <b data-en="Let’s talk ↗">Hablemos ↗</b></a>
+</section>
+
 <section id="equipo" class="wrap block">
  <div class="sectionLabel"><span data-en="FAQ">Preguntas frecuentes</span></div>
- <div class="questions" id="faq"><h2 class="headline" data-en="Before the first call.">Antes del primer aló.</h2>
+ <div class="questions" id="faq"><h2 class="headline" data-en="Before you start.">Antes del primer aló.</h2>
  <div>
- <details open><summary data-en="Can you adapt it to my business?">¿Se adapta a mi negocio?</summary><p data-en="Yes. We start with a call your team often receives. We tailor the greeting, questions and the details you want to see in the request.">Sí. Partimos de una llamada que recibes a menudo. Adaptamos el saludo, las preguntas y los datos que quieres ver en la ficha.</p></details>
+ <details open><summary data-en="Can you adapt it to my business?">¿Se adapta a mi negocio?</summary><p data-en="Yes. We start with a common call or message. We tailor the greeting, questions and the details you want to see in the request.">Sí. Partimos de una llamada o un mensaje que recibes a menudo. Adaptamos el saludo, las preguntas y los datos que quieres ver en la ficha.</p></details>
  <details><summary data-en="Does Daniela confirm prices or bookings?">¿Daniela confirma precios o reservas?</summary><p data-en="In the pilot, Daniela collects the request. Your team reviews the details and confirms pricing and availability. Calendar sync requires an integration.">En el piloto, Daniela recoge la solicitud. Tu equipo revisa la ficha y confirma precios y disponibilidad. Para reservar en tu calendario hace falta una integración.</p></details>
- <details><summary data-en="Can I connect my phone or WhatsApp?">¿Puedo conectar mi teléfono o WhatsApp?</summary><p data-en="The pilot runs in a browser. Connecting your phone line, WhatsApp or business software is scoped and quoted separately.">El piloto funciona en el navegador. La conexión a tu línea telefónica, WhatsApp o sistema de gestión se evalúa y cotiza por separado.</p></details>
+ <details><summary data-en="Can I connect my phone or WhatsApp?">¿Puedo conectar mi teléfono o WhatsApp?</summary><p data-en="WhatsApp is available separately. The voice pilot runs in a browser. Phone lines and business software integrations are scoped with you.">Puedes contratar WhatsApp por separado. La demo de voz funciona en el navegador. Para conectar tu línea telefónica o integrar tu sistema de gestión, revisamos el alcance contigo.</p></details>
+ <details><summary data-en="What counts as an AI reply?">¿Qué cuenta como respuesta de IA?</summary><p data-en="Each answer Daniela generates in WhatsApp counts once. Incoming customer messages do not count. If you need more replies, we agree on an extra package first.">Cada respuesta que Daniela genera en WhatsApp cuenta una vez. Los mensajes que envía tu cliente no cuentan. Si necesitas más respuestas, acordamos un paquete adicional contigo.</p></details>
  <details id="privada"><summary data-en="What is the private line?">¿Qué es la línea privada?</summary><p data-en="A planned Premium feature. Authorized team members would be able to request schedule or service changes by phone and approve them after verification. It’s not available yet.">Es una función prevista para el plan Premium. El dueño o un encargado autorizado podría llamar, verificar su identidad y confirmar cambios en horarios o servicios. Aún no está disponible.</p></details>
  </div></div>
 </section>

@@ -37,11 +37,10 @@
 .surface.shine:after{opacity:1}
 .still .surface:after{opacity:0}
 .reef{bottom:-1px;left:0;right:0;height:calc(var(--bed)*1.64);background:url(media/fondo.svg) bottom center / 100% 100% no-repeat;z-index:-1}
-.shoal{width:clamp(108px,15vw,265px);aspect-ratio:290/118;background:url(media/banco.svg) center/contain no-repeat;opacity:.34;animation:school 22s ease-in-out infinite alternate;z-index:-1}
+.shoal{width:clamp(108px,15vw,265px);aspect-ratio:290/118;background:url(media/banco.svg) center/contain no-repeat;opacity:.34;z-index:-1}
 .feature{position:relative}
 .east{bottom:-15%;left:9%}
-.west{bottom:-6%;right:6%;scale:-1 1;opacity:.46;animation-delay:-7s}
-@keyframes school{to{transform:translateX(-22%) rotate(-4deg)}}
+.west{bottom:-6%;right:6%;scale:-1 1;opacity:.46;}
 #funciones .features{gap:clamp(74px,7vw,150px)}
 #funciones .calendar p{color:#222251}
 #funciones .calendar a{color:#390d94}
@@ -76,3 +75,14 @@
  .surface:after{display:none}
 }
 @media(prefers-reduced-motion:reduce){.currents,.shoal{animation:none}}
+
+/* Polished glass at the waterline and at the base of the tank. */
+.surface{
+ border-block:1px solid #bdefffaa;
+ box-shadow:inset 0 2px 0 #fff,inset 0 5px 1px #85beda40,
+ inset 0 14px 13px -10px #82cae65c,inset 0 -3px 0 #86deff52,
+ inset 0 -7px 0 #09073375,inset 0 -15px 16px -11px #73edff6b;
+}
+.surface:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(95deg,transparent 5%,#fff 23%,transparent 38%,#fff8 66%,transparent 86%) top/100% 4px no-repeat,
+ linear-gradient(95deg,transparent 3%,#9efaff99 28%,transparent 55%,#cffaff77 80%,transparent 97%) bottom 3px center/100% 2px no-repeat}
