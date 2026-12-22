@@ -45,6 +45,54 @@ const sectors=docs?[
 ]
 const demoTitle=docs?t('¿Detectas la diferencia?','Can you spot the difference?'):t('Cambia un dato. Mira el precio.','Change a detail. See the price.')
 const demoText=docs?t('Elige un negocio y compara el original con la lectura simulada. Corrige el dato marcado para exportar el archivo.','Choose a business and compare the original with a simulated reading. Correct the highlighted value to export the file.'):t('Elige un negocio y prueba sus tarifas de ejemplo. En tu calculadora usamos las reglas que tú definas.','Choose a business and try its sample rates. Your own calculator uses the rules you set.')
+// The pricing controls and output remain native, selectable text.
+function receipt(){
+ return `<div class="printer">
+  <div class="slip"><span aria-hidden="true">TOTAL</span><output class="total"></output></div>
+  <svg class="grip" viewBox="0 0 150 116" aria-hidden="true">
+    <defs><filter id="wax" x="-15%" y="-20%" width="130%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/></filter></defs>
+    <g filter="url(#wax)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path stroke="#c59bff" stroke-width="7" d="M160 17C116 8 157 110 72 75"/>
+     <path fill="white" stroke="#6624b9" stroke-width="6" d="M71 85Q45 94 33 72C21 70 12 61 15 52Q18 44 36 51Q18 39 26 31Q32 25 48 39Q39 19 51 18Q61 16 68 43Q90 70 71 85Z"/>
+     <path stroke="#6624b9" stroke-width="5" d="M36 51l11 6M48 39l7 9"/>
+     <path stroke="#71ffec" stroke-width="4" d="M85 29l9 -10M93 40l18 -4M77 20l2 -11"/>
+    </g>
+  </svg>
+ </div>`
+}
+function priceTags(){
+ return `<span class="price-art" aria-hidden="true"><svg viewBox="0 0 214 148">
+ <defs>
+ <linearGradient id="plum" x2=".7" y2="1"><stop stop-color="#df96ff"/><stop offset=".4" stop-color="#a435ff"/><stop offset="1" stop-color="#6522cf"/></linearGradient>
+ <linearGradient id="aqua" x2=".7" y2="1"><stop stop-color="#94fff2"/><stop offset="1" stop-color="#00ccc5"/></linearGradient>
+ </defs>
+ <g fill="none" stroke="#5a18ab" stroke-width="6" stroke-linecap="round" filter="url(#wax)">
+ <path d="M202 77C159 126 166 19 117 32"/>
+ <path fill="white" d="M123 41Q113 59 92 48L73 38C64 32 68 22 83 24C76 12 86 9 99 19C97 6 111 6 120 21Q127 27 123 41Z"/>
+ <path d="M83 24l9 5M99 19l5 6"/>
+ <path stroke="#00c7ba" stroke-width="4" d="M23 53l-12 -7M33 43l-9 -16M45 35l1 -12"/>
+ </g>
+ <g class="swing">
+ <path fill="#009092" d="M92 61L129 58L165 104Q170 111 163 117L135 137Q128 143 122 136L86 91Z"/>
+ <path fill="url(#aqua)" d="M92 56L129 53L165 99Q170 106 163 112L135 132Q128 138 122 131L86 86Z"/>
+ <g transform="rotate(-32 92 62)"><rect x="88" y="89" width="31" height="5" rx="2" fill="white"/><rect x="88" y="100" width="22" height="5" rx="2" fill="white"/></g>
+ <g transform="rotate(23 89 57)">
+ <path fill="#451394" d="M79 54H100L132 83V130Q132 140 122 140H57Q47 140 47 130V83Z"/>
+ <path fill="url(#plum)" stroke="#bc75ff" stroke-width="2" d="M79 49H100L132 78V125Q132 135 122 135H57Q47 135 47 125V78Z"/>
+ <circle cx="89" cy="65" r="6" fill="#351471" stroke="white" stroke-width="3"/>
+ <text x="89" y="115" fill="white" font-size="32" font-weight="800" text-anchor="middle"></text>
+ </g>
+ <path d="M84 65C66 58 72 39 85 35Q102 31 104 55" fill="none" stroke="#170e44" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ </svg></span>`
+}
+function replay(el){
+ if(!el)return
+ el.classList.remove('react')
+ void el.offsetWidth
+ el.classList.add('react')
+}
+
 const demo=`<div class="sectors" role="group" aria-labelledby="demoHeading">${sectors.map(x=>`<button data-sector="${x[0]}">${x[1]}</button>`).join('')}</div><div class="work" id="example"></div><p class="caption">${docs?t('Ejemplos ficticios precargados. No se suben documentos ni se consulta una IA.','Preloaded fictional examples. No uploads or live AI.'):t('Importes de ejemplo en dólares, antes de impuestos.','Illustrative US dollar amounts before taxes.')}</p><a class="custom" href="#contacto">${t('¿Tu negocio es diferente? Cuéntanos cómo trabajas','Different business? Tell us how you work')} ↗</a>`
 document.body.insertAdjacentHTML('afterbegin',`
 <header class="wrap"><a class="brand" href="/${lang}">${product} <small>${t('por','by')} Arcova</small></a><nav><a class="extra" href="#demo">Demo</a><a class="extra" href="#planes">${plans}</a><a class="language" href="?lang=${t('en','es')}">${t('EN','ES')}</a><a class="request" href="#contacto">${action} ↗</a></nav></header>
@@ -59,9 +107,10 @@ const resetButton=`<button id="reset">${t('Reiniciar','Reset')}</button>`
 function quotation([key,sector,title,label,num,option,values,fee,base]){
  const sign=key==='imprenta',money=n=>'US$'+(Math.round(n*100+1e-7)/100).toFixed(2)
  example.innerHTML=`<div class="box"><h3>${title}</h3><div class="fields">${sign?field(t('Ancho (cm)','Width (cm)'),'width',120)+field(t('Alto (cm)','Height (cm)'),'height',60):''}<label>${option}<select id="material">${values.map(([name,rate])=>`<option value="${rate}">${name}</option>`).join('')}</select></label>${field(label,'qty',num)}</div><p class="caption" id="rules"></p></div>
- <div class="box dark"><h3>${t('Tu estimado','Your estimate')}</h3><div id="breakdown"></div><output class="total"></output><div class="actions"><button id="copy" class="pill">${t('Copiar estimado','Copy estimate')}</button>${resetButton}</div><p role="status" id="feedback"></p></div>`
+ <div class="box dark"><h3>${t('Tu estimado','Your estimate')}</h3><div id="breakdown"></div>${receipt()}<div class="actions"><button id="copy" class="pill">${t('Copiar estimado','Copy estimate')}</button>${resetButton}</div><p role="status" id="feedback"></p></div>`
  const inputs=[...example.querySelectorAll('input,select')]
  function recalc(){
+  replay($('.printer'))
   const rate=+$('#material').value,qty=+$('#qty').value
   $('#feedback').textContent=''
   $('#rules').textContent=(sign?t('Área por unidad × cantidad','Area per unit × quantity'):label)+' × '+money(rate)+' + '+money(base)+' '+t('de cargo fijo.','fixed charge.')
@@ -75,7 +124,7 @@ function quotation([key,sector,title,label,num,option,values,fee,base]){
  inputs.forEach(i=>i.oninput=recalc)
  $('#copy').onclick=async()=>{
   const feedback=$('#feedback'),text=t('Ejemplo','Example')+' · '+title+'\n'+(sign?$('#width').value+' × '+$('#height').value+' cm × '+$('#qty').value+'\n':'')+$('#breakdown').innerText+'\nTotal '+$('output').textContent
-  try{await navigator.clipboard.writeText(text);feedback.textContent=t('Estimado copiado.','Estimate copied.')}catch{feedback.textContent=text}
+  try{await navigator.clipboard.writeText(text);replay($('.printer'));feedback.textContent=t('Estimado copiado.','Estimate copied.')}catch{feedback.textContent=text}
  }
  recalc()
 }
@@ -110,9 +159,14 @@ function changeSector(s,update){
 }
 document.querySelectorAll('[data-sector]').forEach((b,i)=>b.onclick=()=>{changeSector(sectors[i],true);syncLang()})
 changeSector(sectors.find(s=>s[0]===new URLSearchParams(location.search).get('sector'))||sectors[0],false)
+if(!docs)$('#planes h2').insertAdjacentHTML('beforeend',priceTags())
 const switches=[...document.querySelectorAll('.switch button')]
 let market
 function render(m){
+ if(!docs){
+  $('.price-art text').textContent=m?'US$':'RD$'
+  replay($('.price-art'))
+ }
  market=m
  switches.forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
  const money=n=>(m?'US$':'RD$')+n.toLocaleString('en-US')
@@ -143,3 +197,17 @@ function syncLang(){
 }
 syncLang();window.addEventListener('hashchange',syncLang)
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
+
+if(!docs){
+ const entrance=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting)replay(entry.target)
+ },{threshold:.5})
+ const watchReceipt=()=>{
+  entrance.disconnect()
+  entrance.observe($('.printer'))
+  entrance.observe($('.price-art'))
+ }
+ watchReceipt()
+ new MutationObserver(watchReceipt).observe(example,{childList:true})
+ $('.price-art').addEventListener('animationend',()=>$('.price-art').classList.remove('react'))
+}
