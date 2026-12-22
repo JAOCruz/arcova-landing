@@ -62,8 +62,6 @@ async function start(){
     return s
   }
   const main=slot(hero)
-  const plans=docs && slot(document.querySelector('#planes h2'))
-  let demo=docs && slot(example.querySelector('.dark h3'))
   let active, paused=false, t=0, last=0, action=-1, next=5, nod=0
   function paint(s){
     const w=s.clientWidth,h=s.clientHeight
@@ -77,12 +75,6 @@ async function start(){
     renderer.setSize(Math.round(w*scale),Math.round(h*scale),false)
     renderer.render(scene,camera)
   }
-  let still
-  if(docs){
-    paint(plans)
-    still='url('+canvas.toDataURL()+')'
-    demo.style.backgroundImage=plans.style.backgroundImage=still
-  }
   const btn=document.createElement('button')
   btn.className='motion'
   function label(){
@@ -92,24 +84,10 @@ async function start(){
   }
   label()
   hero.append(btn)
-  const observer=new MutationObserver(()=>{
-    visibility.unobserve(demo)
-    demo=slot(example.querySelector('.dark h3'))
-    visibility.observe(demo)
-    demo.style.backgroundImage=still
-    update()
-  })
-  if(docs)observer.observe(example,{childList:true})
   let raf
   function update(entries){
-    const focus=innerHeight*.46
-    let best=Infinity, target
-    for(const s of [main,demo,plans].filter(Boolean)){
-      const r=s.getBoundingClientRect()
-      if(r.bottom<=0||r.top>=innerHeight||!r.width)continue
-      const d=Math.abs(r.top+r.height/2-focus)
-      if(d<best){target=s;best=d}
-    }
+    const r=main.getBoundingClientRect()
+    const target=r.bottom>0&&r.top<innerHeight?main:null
     if(active===target && Array.isArray(entries))return
     cancelAnimationFrame(raf)
     if(active!==target){
@@ -149,16 +127,16 @@ async function start(){
   })
   const visibility=new IntersectionObserver(update,{threshold:[0,.25,.5,.75,1]})
   visibility.observe(main)
-  if(docs){visibility.observe(demo);visibility.observe(plans)}
+
   window.addEventListener('resize',update)
   document.addEventListener('visibilitychange',update)
   function stop(){
     cancelAnimationFrame(raf)
     visibility.disconnect()
-    observer.disconnect()
+
     window.removeEventListener('resize',update)
     document.removeEventListener('visibilitychange',update)
-    for(const el of [btn,demo,plans,main])el?.remove()
+    for(const el of [btn,main])el?.remove()
     renderer.dispose()
   }
   canvas.addEventListener('webglcontextlost',stop,{once:true})

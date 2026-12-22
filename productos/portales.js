@@ -102,6 +102,10 @@ document.body.insertAdjacentHTML('afterbegin',`
 <section id="contacto" class="contact"><div class="wrap work"><div><h2>${docs?t('¿Qué documento revisas a diario?','What do you review every day?'):t('¿Qué quieres cotizar?','What would you like to quote?')}</h2><p>${t('Cuéntanos cómo lo haces hoy y coordinamos una demostración. Usa ejemplos sin datos privados.','Tell us about your workflow to arrange a demo. Please leave out private data.')}</p><a href="mailto:projects@arcovaco.com?subject=Arcova%20${product}">projects@arcovaco.com ↗</a><a href="https://wa.me/18096070638?text=${encodeURIComponent(t('Hola, Arcova. Me interesa una demo de ','Hi Arcova, I’d like a demo of ')+product)}">WhatsApp ↗</a></div>
 <form class="box" method="post" action="/"><input type="hidden" name="form-name" value="arcova-proyecto"><input name="bot-field" hidden tabindex="-1" autocomplete="off"><div class="fields"><label>${t('Nombre','Name')}<input required name="nombre" maxlength="90" pattern=".*\\S.*" autocomplete="name"></label><label>Email<input required name="email" type="email" maxlength="254" autocomplete="email"></label><label class="full">${t('Empresa (opcional)','Company (optional)')}<input name="empresa" maxlength="120" autocomplete="organization"></label><label class="full">${t('Plan de interés','Plan')}<select id="plan"><option>${t('Por definir','Not sure yet')}</option>${prices.map(p=>'<option>'+p[0]+'</option>').join('')}</select></label><label class="full">${t('Mensaje','Message')}<textarea name="mensaje" rows="3" maxlength="1500" required pattern=".*\\S.*"></textarea></label></div><p class="caption">${local?t('Vista local. Este formulario no envía mensajes.','Local preview. This form sends no messages.'):t('Arcova usará tus datos para coordinar la demo.','Arcova will use your details to arrange the demo.')}</p><button class="pill" type="submit">${local?t('Probar formulario','Test form'):action} ↗</button><p id="request-status" role="status"></p></form></div></section></main>
 <footer class="wrap row"><a href="/${lang}">Arcova ↗</a><a href="/alo-bot/${lang}">Aló Bot ↗</a><a href="/${other.toLowerCase()}/${lang}">${other} ↗</a><a href="#top">↑ ${t('Volver arriba','Back to top')}</a></footer>`)
+if(docs){
+ document.body.insertAdjacentHTML('afterbegin',archivo.defs)
+ $('.contact h2').insertAdjacentHTML('afterend',archivo.mail)
+}
 const example=$('#example')
 const resetButton=`<button id="reset">${t('Reiniciar','Reset')}</button>`
 function quotation([key,sector,title,label,num,option,values,fee,base]){
@@ -131,17 +135,19 @@ function quotation([key,sector,title,label,num,option,values,fee,base]){
 function reading([key,sector,title,id,fields]){
  const pos=fields.findIndex(f=>f.length===3),[label,right,wrong]=fields[pos]
  example.innerHTML=`<article class="box"><h3>${title}</h3><div class="ticket"><small>${sector} · ${id}</small>${fields.map(f=>line(...f)).join('')}</div></article>
- <div class="box dark"><h3>${t('Lectura simulada','Simulated reading')}</h3>${fields.map(([name,value],i)=>i===pos?`<label class="line">${name}<input type="number" id="qty" required min="1" value="${wrong}"></label>`:line(name,value)).join('')}<p id="feedback" role="status"></p><div class="actions"><button class="pill" id="confirm" disabled>${t('Confirmar datos','Confirm data')}</button><button class="pill" id="csv" hidden>${t('Descargar CSV','Download CSV')} ↓</button>${resetButton}</div></div>`
+ <div class="box dark"><h3>${t('Lectura simulada','Simulated reading')}${archivo.review}</h3>${fields.map(([name,value],i)=>i===pos?`<label class="line">${name}<input type="number" id="qty" required min="1" value="${wrong}"></label>`:line(name,value)).join('')}<p id="feedback" role="status"></p><div class="actions"><button class="pill" id="confirm" disabled>${t('Confirmar datos','Confirm data')}</button><button class="pill" id="csv" hidden>${t('Descargar CSV','Download CSV')} ↓</button>${resetButton}</div></div>`
  const input=$('#qty'),feedback=$('#feedback')
  function check(){
   const valid=input.valueAsNumber===Number(right)
+  $('.review').classList.remove('confirmed')
+  $('.review').classList.toggle('matched',valid)
   $('#confirm').disabled=!valid;$('#confirm').hidden=false;$('#csv').hidden=true
   input.setAttribute('aria-invalid',!valid)
   feedback.classList.toggle('good',valid)
   feedback.textContent=valid?t('Los datos coinciden.','The values match.'):t('Revisa el valor de ','Check the value for ')+label.toLowerCase()+'.'
  }
  input.oninput=check;check()
- $('#confirm').onclick=()=>{$('#confirm').hidden=true;$('#csv').hidden=false;feedback.textContent=t('Listo para exportar.','Ready to export.');$('#csv').focus()}
+ $('#confirm').onclick=()=>{$('.review').classList.add('confirmed');$('#confirm').hidden=true;$('#csv').hidden=false;feedback.textContent=t('Listo para exportar.','Ready to export.');$('#csv').focus()}
  $('#csv').onclick=()=>{
   if(input.valueAsNumber!==Number(right))return
   const csv=[['ID',...fields.map(f=>f[0])],[id,...fields.map(f=>f[1])]].map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')
@@ -170,7 +176,7 @@ function render(m){
  market=m
  switches.forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
  const money=n=>(m?'US$':'RD$')+n.toLocaleString('en-US')
- $('.plans').innerHTML=prices.map((p,j)=>`<article><h3>${p[0]}</h3><div class="price">${j===2?t('Desde ','From '):''}${money(p[m+1])}</div><small>${p[m+3]?t('Soporte desde ','Support from ')+money(p[m+3])+t('/mes','/mo'):t('Sin mensualidad','No monthly fee')}</small><ul>${p[5].map(x=>'<li>'+x+'</li>').join('')}</ul><a class="pill" href="#contacto">${t('Consultar','Ask about')} ${p[0]} ↗</a></article>`).join('')
+ $('.plans').innerHTML=prices.map((p,j)=>`<article><h3>${p[0]}${docs?archivo.folder(j):""}</h3><div class="price">${j===2?t('Desde ','From '):''}${money(p[m+1])}</div><small>${p[m+3]?t('Soporte desde ','Support from ')+money(p[m+3])+t('/mes','/mo'):t('Sin mensualidad','No monthly fee')}</small><ul>${p[5].map(x=>'<li>'+x+'</li>').join('')}</ul><a class="pill" href="#contacto">${t('Consultar','Ask about')} ${p[0]} ↗</a></article>`).join('')
  document.querySelectorAll('.plans a').forEach((a,j)=>a.onclick=()=>$('#plan').selectedIndex=j+1)
 }
 switches.forEach((b,i)=>b.onclick=()=>render(i));render(en?1:0)
@@ -210,4 +216,20 @@ if(!docs){
  watchReceipt()
  new MutationObserver(watchReceipt).observe(example,{childList:true})
  $('.price-art').addEventListener('animationend',()=>$('.price-art').classList.remove('react'))
+}
+
+if(docs){
+ const letter=$('.mail')
+ form.addEventListener('input',()=>letter.classList.toggle('packed',form.matches(':valid')&&!!form.elements.mensaje.value.trim()))
+ const inView=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('peek',entry.isIntersecting)
+ },{threshold:.6})
+ const watch=()=>{
+  inView.disconnect()
+  document.querySelectorAll('.folder,.mail,.review').forEach(el=>inView.observe(el))
+ }
+ watch()
+ const updated=new MutationObserver(watch)
+ updated.observe($('.plans'),{childList:true})
+ updated.observe(example,{childList:true})
 }
