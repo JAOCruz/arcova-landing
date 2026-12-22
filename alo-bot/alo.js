@@ -1,96 +1,137 @@
 'use strict'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const bot=$('#bot'),stage=$('.stage'),sample=$('#sample'),film=$('#film'),movie=$('#commercial')
-let english=false,seen=true,stop=reduce.matches||!!navigator.connection?.saveData
+const sample=$('#sample'),film=$('#film'),movie=$('#commercial')
+let english=false
 const tr=(es,en)=>english?en:es
-const fields=[['Medida final','Final size'],['Material','Material'],['Diseño','Artwork'],['Fecha solicitada','Requested date']]
-const state={answers:[],position:0}
-function demo(){
- const p=state.answers,i=state.position,labels=p[0]===0
- const products=[tr('Etiquetas','Labels'),tr('Volantes','Flyers')]
- const sizes=labels?['12 × 8 cm','12 × 12 cm','5 × 5 cm']:['A5','A4','A6']
+const sectors = new Map([['barberia','barber'],['restaurante','restaurant'],['imprenta','print']])
+let sector=sectors.get(new URLSearchParams(location.search).get('sector')) || 'barber'
+let answers=[], done=false
+// Only choice indices are kept in memory. Rebuild the copy when the language changes.
+function scenario(){
+ const day=[tr('Jueves','Thursday'),tr('Viernes','Friday'),tr('Sábado','Saturday')]
+ const when=[tr('Día','Day'),tr('¿Para qué día?','Which day?'),day]
+ const time=[tr('Hora','Time'),tr('¿A qué hora le conviene?','What time works for you?'),['10:00 a. m.','2:00 p. m.','5:30 p. m.']]
+ const name=[tr('A nombre de','Name'),tr('¿A nombre de quién lo anoto?','What name should I put down?'),['Ana','Luis','María']]
+ if(sector==='barber')return {
+  title:tr('Barbería Central','Central Barbershop'),id:'BA–001',type:tr('Solicitud de cita','Appointment request'),
+  steps:[
+   [tr('Servicio','Service'),tr('Barbería Central, ¿qué servicio le gustaría reservar?','Central Barbershop, what would you like to book?'),[tr('Corte','Haircut'),tr('Barba','Beard trim'),tr('Corte y barba','Haircut & beard')]],
+   when,time,[tr('Barbero','Barber'),tr('¿Con quién prefiere atenderse?','Who would you prefer?'),['Joel','Pedro',tr('Sin preferencia','Anyone')]],name
+  ]}
+ if(sector==='restaurant')return {
+  title:tr('Restaurante Palma','Palma Restaurant'),id:'RE–001',type:tr('Pedido para llevar','Takeout order'),
+  steps:[
+   [tr('Plato','Dish'),tr('Restaurante Palma, ¿qué desea pedir para llevar?','Palma Restaurant, what would you like for takeout?'),[tr('Pollo al horno','Roast chicken'),tr('Pasta al pesto','Pesto pasta')]],
+   [tr('Cantidad','Quantity'),tr('¿Cuántas porciones?','How many servings?'),['1','2','3','4']],
+   [tr('Bebida','Drink'),tr('¿Le agregamos algo de beber?','Would you like a drink?'),[tr('Limonada','Lemonade'),tr('Agua','Water'),tr('Sin bebida','No drink')]],
+   [tr('Recogida','Pickup'),tr('¿A qué hora pasaría a buscarlo?','What time would you like to pick it up?'),['12:30 p. m.','1:00 p. m.','2:00 p. m.']],name
+  ]}
+ const labels=answers[0]===0
  const materials=labels?[tr('Vinilo adhesivo','Adhesive vinyl'),tr('Papel adhesivo','Sticker paper')]:[tr('Papel satinado','Glossy paper'),tr('Papel mate','Matte paper')]
- const options=[products,['250','500','1,000','750'],sizes,[...materials,tr('Por definir','Undecided')],[tr('Listo','Ready'),tr('Necesito ayuda','I need help')],[tr('Jueves','Thursday'),tr('Viernes','Friday'),tr('Sin fecha fija','Flexible')]]
- const qa=[
-  tr('Imprenta Muestra, ¿en qué podemos servirle?','Sample Print Shop, how can we help you?'),
-  tr('¿Qué cantidad quiere cotizar?','How many would you like?'),
-  tr('¿Qué tamaño tendrá cada pieza?','What size should each piece be?'),
-  tr('¿Qué material le gustaría cotizar?','What material would you like to price?'),
-  tr('¿Tiene el diseño listo o necesita ayuda?','Is your artwork ready or do you need help?'),
-  tr('¿Para qué día lo necesita?','When do you need it?'),
-  tr('Me indicó '+options[1][p[1]]+' '+products[p[0]]?.toLowerCase()+'. ¿Está bien así?','You requested '+options[1][p[1]]+' '+products[p[0]]?.toLowerCase()+'. Is that right?'),
-  tr('¿Qué cantidad ponemos en la ficha?','What quantity should I put down?'),
-  tr('¡Gracias por llamar! El equipo revisará el precio y la fecha.','Thank you for calling! The team will review the price and delivery date.')
- ]
- const done=i===8
- const element=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e}
- const thread=$('#thread'),choices=$('#choices')
- thread.replaceChildren();choices.replaceChildren()
- const prev=i>0&&i<=6?options[i-1][p[i-1]]:i===7?tr('Cambiar cantidad','Change quantity'):done?options[1][p[1]]+' '+products[p[0]].toLowerCase():''
- if(prev)thread.append(element('small',prev))
- thread.append(element('p',qa[i]))
- const opts=i===6?[tr('Sí, confirmar','Yes, confirm'),tr('Cambiar cantidad','Change quantity')]:i===7?options[1]:options[i]||[]
- function choose(j){
-  if(i===6)state.position=j?7:8
-  else if(i===7){p[1]=j;state.position=6}
-  else{p[i]=j;state.position++}
-  demo()
-  choices.firstElementChild?.focus({preventScroll:true})
+ return {title:tr('Imprenta Muestra','Sample Print Shop'),id:'IM–001',type:tr('Solicitud de cotización','Quote request'),
+  steps:[
+   [tr('Producto','Product'),tr('Imprenta Muestra, ¿en qué podemos servirle?','Sample Print Shop, how can we help you?'),[tr('Etiquetas','Labels'),tr('Volantes','Flyers')]],
+   [tr('Cantidad','Quantity'),tr('¿Qué cantidad quiere cotizar?','How many would you like?'),['250','500','1,000','750']],
+   [tr('Medida final','Final size'),tr('¿Qué tamaño tendrá cada pieza?','What size should each piece be?'),labels?['12 × 8 cm','12 × 12 cm','5 × 5 cm']:['A5','A4','A6']],
+   [tr('Material','Material'),tr('¿En qué material?','Which material?'),[...materials,tr('Por definir','Undecided')]],
+   [tr('Diseño','Artwork'),tr('¿Tiene el diseño listo o necesita ayuda?','Is your artwork ready or do you need help?'),[tr('Listo','Ready'),tr('Necesito ayuda','I need help')]],
+   [tr('Fecha solicitada','Requested date'),tr('¿Para qué día lo necesita?','When do you need it?'),[...day,tr('Sin fecha fija','Flexible')]]
+  ]}
+}
+function element(tag,text){
+ const el=document.createElement(tag)
+ el.textContent=text
+ return el
+}
+function demo(){
+ const {title,type,steps,id}=scenario()
+ const i=answers.length,total=steps.length
+ const selected=steps.map((step,j)=>step[2][answers[j]])
+ const choices=$('#choices'),thread=$('#thread')
+ const action=(text,fn)=>{
+  const b=element('button',text)
+  b.onclick=()=>{
+   if(fn()===false)return
+   demo()
+   choices.firstElementChild?.focus({preventScroll:true})
+   if(done&&matchMedia('(max-width:900px)').matches)$('.receipt').scrollIntoView({block:'center'})
+  }
+  choices.append(b)
  }
- opts.forEach((opt,j)=>{
-  if(i===7&&p[1]===j)return
-  const btn=element('button',opt);btn.onclick=()=>choose(j);choices.append(btn)
- })
+ all('[data-sector]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sector===sector)))
+ $('#business').textContent=title
+ $('#ticketName').textContent=type
+ $('#ticketID').textContent=id
+ thread.replaceChildren()
+ choices.replaceChildren()
  if(done){
-  const a=element('a',tr('Quiero una demo para mi imprenta ↗','Book a demo for my shop ↗'));a.href='#contacto'
-  const reset=element('button',tr('Otro pedido','Try again'));reset.onclick=restart
-  choices.append(a,reset)
+  thread.append(element('p',tr('¡Gracias por llamar! El equipo revisará su solicitud.','Thanks for calling! The team will review your request.')))
+  const link=element('a',tr('Pedir una demo ↗','Book a demo ↗'))
+  link.href='#contacto'
+  choices.append(link)
+  action(tr('Probar otra vez','Try again'),clearDemo)
+ }else if(i===total){
+  thread.append(element('p',selected.join(' · ')+tr('. ¿Lo anoté bien?','. Is that right?')))
+  action(tr('Sí, confirmar','Yes, confirm'),()=>{done=true})
+  if(sector!=='barber')action(tr('Cambiar cantidad','Change quantity'),()=>{
+   const current=answers[1]
+   choices.replaceChildren()
+   thread.replaceChildren(element('p',steps[1][1]))
+   steps[1][2].forEach((n,j)=>{if(j!==current)action(n,()=>{answers[1]=j})})
+   choices.firstElementChild.focus({preventScroll:true})
+   return false
+  })
+ }else{
+  if(i)thread.append(element('small',selected[i-1]))
+  thread.append(element('p',steps[i][1]))
+  steps[i][2].forEach((opt,j)=>action(opt,()=>answers.push(j)))
  }
- $('#step').textContent=Math.min(i+1,7)+'/7'
- $('.progress i').style.width=(Math.min(i+1,7)/7*100)+'%'
- $('#product').textContent=products[p[0]]||tr('Elige un producto','Choose a product')
- $('#number').textContent=options[1][p[1]]||'—'
- if(p.length)$('#mock').dataset.kind=p[0];else delete $('#mock').dataset.kind
+ if(i&&!done)action(tr('Atrás','Back'),()=>answers.pop())
+ $('#step').textContent=(i+1)+'/'+(total+1)
+ $('.progress i').style.width=((i+1)/(total+1)*100)+'%'
+ $('#number').textContent=selected[0]||'—'
+ $('#product').textContent=steps[0][0]
  $('#state').textContent=done?tr('Por revisar','Ready for review'):tr('Simulación','Simulation')
  $('#state').toggleAttribute('data-done',done)
- $('#fields').replaceChildren(...fields.map((l,j)=>{
+ $('#fields').replaceChildren(...steps.slice(1).map(([label],j)=>{
   const row=document.createElement('div')
-  row.append(element('dt',tr(...l)),element('dd',options[j+2][p[j+2]]||'—'))
+  row.append(element('dt',label),element('dd',selected[j+1]||'—'))
   return row
  }))
- if(!reduce.matches&&window.gsap){
-  gsap.from('#thread p,#choices>*',{duration:.36,y:9,opacity:0,stagger:.035,overwrite:true})
-  const target=done?'.receipt':i===1?'#mock':i===2||i===6&&p[1]===3?'#number':i>=3&&i<=6?'#fields div:nth-child('+(i-2)+') dd':null
-  if(target)gsap.fromTo(target,{scale:.95,opacity:.6},{scale:1,opacity:1,duration:.47,ease:'back.out(2)',overwrite:true})
- }
- if(done&&matchMedia('(max-width:850px)').matches)$('.receipt').scrollIntoView({block:'center'})
+ if(!reduce.matches&&window.gsap)gsap.from('#thread p,#choices>*',{duration:.23,y:5,opacity:0,stagger:.02,overwrite:true})
 }
-function restart(){state.answers=[];state.position=0;demo()}
+function clearDemo(){answers=[];done=false}
+function restart(){clearDemo();demo()}
 $('#reset').onclick=restart
+all('[data-sector],[data-open]').forEach(b=>b.onclick=()=>{
+ const next=b.dataset.sector||b.dataset.open
+ if(next===sector)return
+ sector=next
+ const url=new URL(location.href)
+ url.searchParams.set('sector',[...sectors].find(([,key])=>key===sector)[0])
+ history.replaceState(null,'',url)
+ restart()
+})
 function language(en){
  english=en
  document.documentElement.lang=en?'en':'es-DO'
  all('a.wordmark').forEach(link=>link.href=en?'/?lang=en':'/?lang=es')
  all('[data-en]').forEach(e=>{e.dataset.es??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.es})
  all('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String((e.dataset.lang==='en')===en)))
- $('#reset').title=tr('Reiniciar demo','Restart demo');$('#reset').setAttribute('aria-label',$('#reset').title)
+ $('#reset').title=tr('Reiniciar demo','Restart demo')
+ $('#reset').setAttribute('aria-label',$('#reset').title)
  $('#close').setAttribute('aria-label',tr('Cerrar video','Close video'))
- $('.model img').alt=tr('Colibrí de Aló Bot con alas violetas y turquesas','Aló Bot hummingbird with violet and turquoise wings')
- $('nav').setAttribute('aria-label',tr('Secciones','Sections'))
- document.title=tr('Aló Bot · Asistente de voz para imprentas | Arcova','Aló Bot · Voice assistant for print shops | Arcova')
- $('#wa').href='https://wa.me/18096070638?text='+encodeURIComponent(tr('Hola, Arcova. Me interesa probar Aló Bot para mi imprenta.','Hi Arcova, I’d like to try Aló Bot for my print shop.'))
- demo();motionLabel()
+ document.title=tr('Aló Bot · Asistente de voz para tu negocio | Arcova','Aló Bot · Voice assistant for your business | Arcova')
+ $('#wa').href='https://wa.me/18096070638?text='+encodeURIComponent(tr('Hola, Arcova. Me interesa probar Aló Bot para mi negocio.','Hi Arcova, I’d like to try Aló Bot for my business.'))
+ demo()
+ soundState()
+ window.dispatchEvent(new Event('arcova:lang'))
 }
 all('[data-lang]').forEach(b=>b.onclick=()=>{
  language(b.dataset.lang==='en')
  try{localStorage.setItem('arcova-lang',b.dataset.lang)}catch{}
  const url=new URL(location.href);url.searchParams.set('lang',b.dataset.lang);history.replaceState(null,'',url)
-})
-all('.step').forEach((b,j)=>b.onclick=()=>{
- all('.step').forEach((v,i)=>v.setAttribute('aria-pressed',String(j===i)))
- all('.visual').forEach((v,i)=>v.hidden=j!==i)
- if(!reduce.matches&&window.gsap)gsap.fromTo(all('.visual')[j],{opacity:0,y:15,scale:.98},{duration:.48,opacity:1,y:0,scale:1,overwrite:true})
 })
 // One shared, pre-recorded greeting. No microphone or external requests.
 for(let j=0;j<16;j++){
@@ -110,83 +151,29 @@ function soundState(){
 }
 sample.onplay=sample.onpause=sample.onended=soundState
 $('#watch').onclick=async()=>{
- sample.pause();film.showModal();sync()
+ sample.pause();film.showModal()
  if(movie.textTracks[0])movie.textTracks[0].mode=english?'showing':'disabled'
  try{await movie.play()}catch{}
 }
 $('#close').onclick=()=>film.close()
 film.onclick=e=>{
  if(e.target===film){const r=film.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)film.close()}}
-film.onclose=()=>{movie.pause();sync()}
-// Voice traces behind the bird. Time is frozen off screen.
-const canvas=$('#ribbon'),ctx=canvas.getContext('2d')
-let frame=0,last=0,phase=.8,mx=0,my=0
-function paint(){
- if(!ctx)return
- const c=ctx,w=canvas.width,h=canvas.height
- c.clearRect(0,0,w,h);c.save();c.scale(w/1000,h/800)
- const glow=c.createRadialGradient(547,365,5,547,365,390)
- glow.addColorStop(0,'#3121b23a');glow.addColorStop(.52,'#5f23b44b');glow.addColorStop(1,'#202aaf00');c.fillStyle=glow;c.fillRect(0,0,1000,800)
- const gr=c.createLinearGradient(125,350,925,450);gr.addColorStop(0,'#6329dd');gr.addColorStop(.4,'#a17eff');gr.addColorStop(.73,'#408cff');gr.addColorStop(1,'#52f0ff')
- c.strokeStyle=gr
- const layers=window.innerWidth<640?21:36
- for(let i=0;i<layers;i++){
-  const q=i/layers
-  c.globalAlpha=.15+.28*Math.pow(Math.sin(q*3.14),3);c.lineWidth=.84
-  c.beginPath()
-  for(let x=0;x<=1010;x+=6){
-   const wave=Math.sin(x*.011+phase+q*.91),swirl=Math.sin(x*.016-phase*.65+q*2.8)
-   c.lineTo(x,412+(wave*86+swirl*53+q*117-54)*(1-.48*Math.cos((x-551)*.009))+my*25)
-  }
-  c.stroke()
- }
- c.restore()
-}
-function size(){
- const ratio=Math.min(devicePixelRatio,innerWidth>850?1.5:1.22)
- canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);paint()
-}
-function tick(t){
- if(t-last>=40){phase+=Math.min(t-last,70)*.00051;last=t;paint()}
- frame=requestAnimationFrame(tick)
-}
-function motionLabel(){
- $('#motion').setAttribute('aria-label',stop?tr('Reproducir animación','Play animation'):tr('Pausar animación','Pause animation'))
- $('#motion use').setAttribute('href',stop?'#play':'#pause')
-}
-bot.onplaying=()=>$('.model').classList.add('playing')
-bot.onerror=()=>$('.model').classList.remove('playing')
-function sync(){
- cancelAnimationFrame(frame);motionLabel()
- if(stop||!seen||document.hidden||film.open){
-  bot.pause();if(reduce.matches&&stop)$('.model').classList.remove('playing');return
- }
- if(!bot.src)bot.src=bot.dataset.src
- bot.muted=true
- bot.play().catch(e=>{if(e.name!=='AbortError'){stop=true;bot.pause();motionLabel();cancelAnimationFrame(frame)}})
- frame=requestAnimationFrame(tick)
-}
-$('#motion').onclick=()=>{stop=!stop;sync()}
-new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;sync()}).observe(stage)
-document.addEventListener('visibilitychange',sync)
-reduce.addEventListener('change',()=>{stop=reduce.matches;sync()})
-new ResizeObserver(size).observe(canvas)
+film.onclose=()=>{movie.pause()}
 let saved
 try{saved=localStorage.getItem('arcova-lang')}catch{}
 language((new URLSearchParams(location.search).get('lang')||saved||'es')==='en')
+$('.private a').onclick=()=>{$('#privada').open=true}
+if(location.hash==='#privada')$('#privada').open=true
 if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger)
- const mm=gsap.matchMedia()
- mm.add('(prefers-reduced-motion: no-preference)',()=>{
-  gsap.timeline({defaults:{ease:'power3.out',duration:.76}}).from('.pitch>*',{y:18,opacity:0,stagger:.062,clearProps:'transform,opacity'}).from('.soundbar',{y:12,opacity:0},.35)
-  for(const e of all('.lead,.explainer,.questions,footer h2'))gsap.from(e,{y:28,opacity:0,duration:.75,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 94%',once:true},clearProps:'transform,opacity'})
-  const move=e=>{
-   if(stop||e.pointerType!=='mouse')return
-   const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5
-   gsap.to('.model',{x:mx*28,y:my*21,rotation:mx*4,duration:.55,overwrite:true})
+ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+  gsap.timeline({defaults:{ease:'power3.out',duration:.56}})
+   .from('.pitch h1 span,.try',{y:12,opacity:0,stagger:.055,clearProps:'transform,opacity'})
+  for(const node of all('.spark')){
+   gsap.to(node,{opacity:.92,duration:.42,repeat:3,yoyo:true,scrollTrigger:{trigger:node,start:'top 88%',once:true}})
   }
-  const reset=()=>{mx=my=0;gsap.to('.model',{x:0,y:0,rotation:0,duration:.7,overwrite:true})}
-  stage.addEventListener('pointermove',move);stage.addEventListener('pointerleave',reset)
-  return ()=>{stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerleave',reset)}
+  for(const e of all('.feature,.lead,.questions,footer h2')){
+   gsap.from(e,{y:16,opacity:0,duration:.5,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 95%',once:true},clearProps:'transform,opacity'})
+  }
  })
 }

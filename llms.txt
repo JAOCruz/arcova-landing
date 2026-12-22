@@ -8,7 +8,7 @@
 - Equipo: Laura Ortiz (Founder & Creative Director), Geffri González (Head of Digital Experiences), Juan Aulio Ortiz (Head of UI/UX, Web Design & Backend / Infra), más una red de especialistas (desarrollo, ingeniería, IA, datos, AR, producción, fotografía, video, contenido, paid media).
 
 ## Servicios
-- [Aló Bot](https://arcovaco.com/alo-bot/) es el asistente de voz para imprentas de Arcova. La demostración simula una solicitud de cotización de etiquetas o volantes. La imprenta decide el precio y el plazo.
+- [Aló Bot](https://arcovaco.com/alo-bot/) es el asistente de voz de Arcova para negocios. La demostración simula solicitudes de citas, pedidos y cotizaciones. El equipo confirma precios y disponibilidad.
 - [Brand & Identity](https://arcovaco.com/#services): estrategia de marca, naming, identidad visual, sistemas de marca, packaging.
 - [Creative & Strategy](https://arcovaco.com/#services): dirección creativa, campañas, concept development, estrategia de comunicación, contenido, editorial.
 - [Digital Experiences](https://arcovaco.com/#services): páginas web y e-commerce con animación y 3D, UI/UX, experiencias interactivas, AR, productos digitales.
