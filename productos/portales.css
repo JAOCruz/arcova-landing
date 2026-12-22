@@ -23,3 +23,12 @@ details{border-bottom:1px solid #dcdaf0;padding:20px 0}summary{cursor:pointer;fo
 @media(max-width:440px){.brand small{display:none}.fields{grid-template-columns:1fr}.line{gap:4px}.hero .actions{gap:14px}.request{font-size:13px}.hero .pill{padding:13px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+.sectors{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.sectors button{border:1px solid #b9b6e2;border-radius:30px;padding:10px 20px;background:white;font-size:16px;font-weight:600}
+.sectors button:hover,.sectors button[aria-pressed=true]{background:var(--violet);color:white;border-color:var(--violet)}
+.demo .line input{width:110px;text-align:right;padding:6px 10px;margin:0}
+.demo .custom{display:inline-block;color:#5521bf;font-weight:600;margin-top:12px}
+.demo .custom:hover{text-decoration:underline}
+#feedback{white-space:pre-line}
+.docs .hero h1{font-size:clamp(42px,6.25vw,93px)}
+@media(max-width:710px){.sectors{gap:7px}.sectors button{padding:9px 12px;font-size:14px}.docs .hero h1{font-size:clamp(36px,11vw,63px)}}
