@@ -32,3 +32,17 @@ details{border-bottom:1px solid #dcdaf0;padding:20px 0}summary{cursor:pointer;fo
 #feedback{white-space:pre-line}
 .docs .hero h1{font-size:clamp(42px,6.25vw,93px)}
 @media(max-width:710px){.sectors{gap:7px}.sectors button{padding:9px 12px;font-size:14px}.docs .hero h1{font-size:clamp(36px,11vw,63px)}}
+
+/* Los espacios conservan la pose de reposo cuando el personaje sale de vista. */
+figure{position:relative}
+.actor{display:block;position:relative;flex:none;width:clamp(98px,12vw,166px);aspect-ratio:1.23;background:center/contain no-repeat}
+.actor canvas{display:block;width:100%;height:100%}
+.actor:has(canvas){background-image:none!important}
+figure .actor{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+figure:has(canvas) img{opacity:0}
+figure:has(canvas)::before{content:"";position:absolute;bottom:4%;width:65%;height:9%;background:radial-gradient(ellipse,#7930dd44,transparent 70%)}
+.dark h3:has(.actor){display:flex;align-items:center;justify-content:space-between;margin:-14px 0 4px}
+.dark .actor{filter:drop-shadow(0 0 12px #c7a5ff69)}
+.row h2:has(.actor){display:flex;align-items:center;gap:12px}
+.motion{position:absolute;right:0;bottom:0;border-radius:50%;width:36px;height:36px;background:#f3edff;color:#431491;font-size:15px;z-index:1}
+@media(max-width:710px){.dark h3:has(.actor){font-size:21px}.row h2:has(.actor){font-size:clamp(25px,6.8vw,38px)}.actor{width:29vw;max-width:130px}}
