@@ -1,0 +1,78 @@
+/* A shallow, bright surface fades to cobalt and ink behind the last two scenes. */
+#funciones{
+ --bed:clamp(120px,15vw,330px);
+ position:relative;overflow:hidden;isolation:isolate;border:0;
+ padding-bottom:var(--bed);
+ background:
+  radial-gradient(63% 24% at 16% 24%,#eee0ff93,transparent 85%),
+  radial-gradient(62% 34% at 85% 25%,#a1fcff80,transparent 84%),
+  radial-gradient(65% 26% at 12% 62%,#4821bf85,transparent 85%),
+  linear-gradient(#f6fbff,#d3f5ff 12%,#b3daff 28%,#89b8fa 33%,#526ed9 41%,#3446af 45%,#233897 55%,#162866 70%,#0c1747 91%,#070e2b);
+}
+#funciones:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-3;
+ background:repeating-conic-gradient(from 153deg at 58% -15%,transparent 0deg 3deg,#fff3 5deg,transparent 8deg 12deg,#fff2 14deg,transparent 15deg 21deg);
+ mask-image:linear-gradient(#0009,transparent 70%);
+ filter:blur(10px);
+}
+.currents,.surface,.reef,.shoal{pointer-events:none;position:absolute}
+.currents{
+ z-index:-2;inset:0;opacity:.52;
+ background:
+  radial-gradient(ellipse 1.5px 1.7px at 33% 70%,#dbfbff,transparent) 0 0/153px 192px,
+  radial-gradient(ellipse 1.8px 1.8px at 80% 15%,#dcfbff,transparent) 0 0/226px 171px,
+  radial-gradient(ellipse 3px 3px at 18% 88%,#d7ffff99,transparent) 0 0/367px 274px,
+  radial-gradient(ellipse 1.1px 1.1px at 40% 23%,#dcfbff,transparent) 0 0/74px 145px;
+ animation:rising 18s ease-in-out infinite alternate
+}
+@keyframes rising{to{translate:-.8% -2%}}
+.surface{
+ inset:0;z-index:2;
+ background:linear-gradient(109deg,transparent 17%,#fff1 17.3%,#fff0 23%,#ffffff0b 24%,transparent 25%,transparent 70%,#ffffff09 70.3%,transparent 73%),
+ linear-gradient(90deg,#b5fdff32,#deffff08 .45%,#fff1 .67%,transparent 2%,transparent 97%,#b2edff0e 99%,#a6d9ff33);
+ box-shadow:inset 0 2px 2px #fff9,inset 0 9px 16px -11px #fff;
+ border-inline:1px solid #e8ffff33
+}
+.surface:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 210px 300px at var(--x,50%) var(--y,0),#e9ffff29,transparent 80%);opacity:0;transition:opacity .4s}
+.surface.shine:after{opacity:1}
+.still .surface:after{opacity:0}
+.reef{bottom:-1px;left:0;right:0;height:calc(var(--bed)*1.64);background:url(media/fondo.svg) bottom center / 100% 100% no-repeat;z-index:-1}
+.shoal{width:clamp(108px,15vw,265px);aspect-ratio:290/118;background:url(media/banco.svg) center/contain no-repeat;opacity:.34;animation:school 22s ease-in-out infinite alternate;z-index:-1}
+.feature{position:relative}
+.east{bottom:-15%;left:9%}
+.west{bottom:-6%;right:6%;scale:-1 1;opacity:.46;animation-delay:-7s}
+@keyframes school{to{transform:translateX(-22%) rotate(-4deg)}}
+#funciones .features{gap:clamp(74px,7vw,150px)}
+#funciones .calendar p{color:#222251}
+#funciones .calendar a{color:#390d94}
+#funciones .calendar .copy{position:relative;isolation:isolate}
+#funciones .calendar .copy:before{content:"";position:absolute;inset:-15% -15% -19%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse closest-side,#d1f2ff77,transparent)}
+#funciones .orders,#funciones .private{color:#fff}
+#funciones :is(.orders,.private) p{color:#e5ebff}
+#funciones :is(.orders,.private) a{color:#8effee}
+#funciones .illustration{position:relative;isolation:isolate}
+#funciones .illustration video{position:absolute;top:0;left:0;opacity:0;width:1px;height:1px;mix-blend-mode:normal}
+#funciones .illustration .armStill{display:block;width:100%;height:auto;object-fit:cover}
+#funciones .opuesta .illustration .armStill{position:absolute;inset:0;height:100%}
+#funciones .orders .illustration{aspect-ratio:5/3}
+#funciones .illustration canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#funciones .rendering canvas{opacity:1}
+#funciones .rendering .armStill{visibility:hidden}
+#funciones .illustration:after{opacity:.43}
+#funciones .illustration .pearls i{
+ background:radial-gradient(circle at 27% 21%,#fff 2%,#ffffff08 12%,#c6eeff14 55%,#76fffd66 80%,#ffffff91 95%);
+ box-shadow:inset 1px 2px 3px #e8edffac,inset -2px -2px 4px #55d3ff70,0 3px 12px #17267117;
+ border:1px solid #c5ffff4d;
+}
+#funciones .calendar .pearls i{box-shadow:inset 1px 2px 2px #fff,inset -2px -2px 6px #637cec77,0 2px 9px #57aeeb40}
+#funciones .private .copy{position:relative;z-index:1}
+@media(max-width:740px){
+ #funciones{--bed:clamp(122px,23vw,170px)}
+ #funciones .features{gap:54px}
+ .reef{height:var(--bed)}
+ .shoal{width:min(24vw,102px)}
+ .west{bottom:-9%;right:4%}
+ .east{bottom:-9%;left:8%}
+ .surface:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.currents,.shoal{animation:none}}
