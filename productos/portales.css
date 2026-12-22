@@ -118,3 +118,11 @@ figure .actor{max-width:none}
 @keyframes post{0%,35%,100%{transform:translateY(0)}55%,75%{transform:translateY(31px)}}
 .review.confirmed .stamp{transform:translate(65px,14px) scale(.72) rotate(-6deg)}
 @keyframes press-confirm{0%{transform:translate(21px,-4px) rotate(6deg)}42%,54%{transform:translate(-9px,6px)}100%{transform:translate(65px,14px) scale(.72) rotate(-6deg)}}
+
+.languages{display:inline-flex;align-items:center;font:600 14px/1.4 Poppins,sans-serif;white-space:nowrap}
+.languages .language,.current-lang{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:28px;padding:0;background:none;border:0;font:inherit;cursor:pointer}
+.languages .language{color:inherit;text-decoration:none}
+.languages .language:hover,.current-lang{color:var(--violet);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:710px){.languages{font-size:12px}}
+@media(max-width:500px){.brand small{display:none}}
+@media(max-width:365px){header nav{gap:5px}.brand{font-size:19px}.languages .language,.current-lang{min-width:24px}}

@@ -89,23 +89,6 @@
     }
   };
 
-  const store = {
-    get() { try { return localStorage.getItem('arcova-lang'); } catch { return null; } },
-    set(v) { try { localStorage.setItem('arcova-lang', v); } catch {} }
-  };
-
-  function detect() {
-    const q = new URLSearchParams(location.search).get('lang');
-    if (q && D[q]) return q;
-    const saved = store.get();
-    if (saved && D[saved]) return saved;
-    for (const l of navigator.languages || [navigator.language || 'es']) {
-      const b = (l || '').slice(0, 2).toLowerCase();
-      if (D[b]) return b;
-    }
-    return 'es';
-  }
-
   function splitWords(el) {
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w" style="opacity:1">${w}</span>`).join(' ');
   }
@@ -113,6 +96,9 @@
   function apply(lang, initial) {
     const t = D[lang];
     document.documentElement.lang = lang;
+    document.querySelector('.nav__links')?.setAttribute('aria-label', lang === 'en' ? 'Main' : 'Principal');
+    document.querySelector('.nav__burger')?.setAttribute('aria-label', lang === 'en' ? 'Menu' : 'Menú');
+    document.querySelector('.marquee')?.setAttribute('aria-label', lang === 'en' ? 'Disciplines' : 'Disciplinas');
     document.title = t['meta.title'];
     document.querySelectorAll('[data-product-link]').forEach(link => {
       link.href = '/alo-bot/?lang=' + lang;
@@ -131,12 +117,13 @@
     if (!initial && window.ScrollTrigger) ScrollTrigger.refresh();
   }
 
-  apply(detect(), true);
+  apply(window.arcovaLocale.detect(), true);
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (!b) return;
-    store.set(b.dataset.lang);
+    if (!['es','en'].includes(b.dataset.lang)) return;
+    window.arcovaLocale.choose(b.dataset.lang);
     apply(b.dataset.lang, false);
   });
 

@@ -1,12 +1,14 @@
 'use strict'
 const $=s=>document.querySelector(s), docs=document.body.classList.contains('docs')
-const en=new URLSearchParams(location.search).get('lang')==='en', t=(a,b)=>en?b:a
+const en=window.arcovaLocale.detect()==='en', t=(a,b)=>en?b:a
 document.documentElement.lang=t('es-DO','en')
 const product=docs?'Documentos':'Cotiza', other=docs?'Cotiza':'Documentos'
 const lang='?lang='+t('es','en')
 const local=!['arcovaco.com','www.arcovaco.com'].includes(location.hostname)
 const heading=docs?t(['Tus archivos,','tus datos,','en orden.'],['Your files,','your data,','organized.']):t(['Tus precios,','tus reglas,','al instante.'],['Your prices,','your rules,','in seconds.'])
 const lead=docs?t('De facturas a reservas y órdenes de servicio. Extrae los datos que tu negocio necesita, revísalos y expórtalos.','From invoices to bookings and work orders. Extract the data your business needs, review it and export it.'):t('Convierte tus tarifas en una calculadora para tus clientes. Cotiza productos, servicios o alquileres con tus propias reglas.','Turn your rates into a customer calculator. Quote products, services or rentals using your own rules.')
+document.title=product+t(' por Arcova · Demo y planes',' by Arcova · Demo and plans')
+document.querySelector('meta[name="description"]').content=lead
 const trial=docs?t('Probar lectura','Try a review'):t('Probar calculadora','Try calculator')
 const action=t('Pedir demo','Book demo'),plans=t('Planes','Plans')
 const questions=docs?[
@@ -95,7 +97,7 @@ function replay(el){
 
 const demo=`<div class="sectors" role="group" aria-labelledby="demoHeading">${sectors.map(x=>`<button data-sector="${x[0]}">${x[1]}</button>`).join('')}</div><div class="work" id="example"></div><p class="caption">${docs?t('Ejemplos ficticios precargados. No se suben documentos ni se consulta una IA.','Preloaded fictional examples. No uploads or live AI.'):t('Importes de ejemplo en dólares, antes de impuestos.','Illustrative US dollar amounts before taxes.')}</p><a class="custom" href="#contacto">${t('¿Tu negocio es diferente? Cuéntanos cómo trabajas','Different business? Tell us how you work')} ↗</a>`
 document.body.insertAdjacentHTML('afterbegin',`
-<header class="wrap"><a class="brand" href="/${lang}">${product} <small>${t('por','by')} Arcova</small></a><nav><a class="extra" href="#demo">Demo</a><a class="extra" href="#planes">${plans}</a><a class="language" href="?lang=${t('en','es')}">${t('EN','ES')}</a><a class="request" href="#contacto">${action} ↗</a></nav></header>
+<header class="wrap"><a class="brand" href="/${lang}">${product} <small>${t('por','by')} Arcova</small></a><nav><a class="extra" href="#demo">Demo</a><a class="extra" href="#planes">${plans}</a><span class="languages" role="group" aria-label="Idioma / Language">${['es','en'].map(code=>code===document.documentElement.lang.slice(0,2)?`<button type="button" class="current-lang" aria-pressed="true" lang="${code}">${code.toUpperCase()}</button>`:`<a class="language" lang="${code}" hreflang="${code}" aria-label="${t('Switch to English','Cambiar a español')}" href="?lang=${code}">${code.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>')}</span><a class="request" href="#contacto">${action} ↗</a></nav></header>
 <main><section class="hero wrap"><div><h1><span>${heading[0]}</span><span>${heading[1]}</span><em>${heading[2]}<svg viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 Q186 -4 511 9"/><path d="M88 21 Q288 7 462 17" opacity=".6" stroke-width="3"/></svg></em></h1><p>${lead}</p><div class="actions"><a class="pill" href="#demo">${trial} ↓</a><a href="#planes">${t('Ver planes','See plans')} ↗</a></div></div><figure><img fetchpriority="high" src="${docs?'familia':'mascota'}.png" alt="${docs?t('Archivador de Arcova con visor turquesa','Arcova filing cabinet with teal visor'):t('Calculadora de Arcova imprimiendo un recibo','Arcova calculator printing a receipt')}"></figure></section>
 <section id="demo" class="demo"><div class="wrap"><h2 id="demoHeading">${demoTitle}</h2><p class="intro">${demoText}</p>${demo}</div></section>
 <section class="wrap" id="planes"><div class="row"><h2>${t('Planes de implementación','Implementation plans')}</h2><div class="switch"><button>RD$</button><button>US$</button></div></div><div class="plans"></div><p class="caption">${t('Precios orientativos antes de impuestos. El soporte mensual es opcional. Hosting, licencias y consumo de servicios externos se cotizan aparte.','Indicative prices before tax. Monthly support is optional. Hosting, licenses and third-party usage are quoted separately.')}</p><div class="faq">${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
@@ -201,6 +203,10 @@ function syncLang(){
  u.searchParams.set('lang',t('en','es'))
  $('.language').href=u.search+u.hash
 }
+$('.current-lang').onclick=()=>window.arcovaLocale.choose(t('es','en'))
+$('.language').addEventListener('click',event=>{
+ if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey) window.arcovaLocale.choose(t('en','es'),false)
+})
 syncLang();window.addEventListener('hashchange',syncLang)
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
 

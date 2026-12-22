@@ -185,6 +185,9 @@ function language(en){
  all('[data-en]').forEach(e=>{e.dataset.es??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.es})
  all('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.lang===(en?'en':'es'))))
  $('#close').setAttribute('aria-label',tr('Cerrar video','Close video'))
+ const desc=document.querySelector('meta[name="description"]')
+ desc.dataset.es??=desc.content
+ desc.content=tr(desc.dataset.es,'See how Daniela handles appointments, orders and quotes. Listen to a sample call or try a WhatsApp conversation.')
  document.title=tr('Aló Bot · Voz y WhatsApp para tu negocio | Arcova','Aló Bot · Voice and WhatsApp for your business | Arcova')
  $('#wa').href='https://wa.me/18096070638?text='+encodeURIComponent(tr('Hola, Arcova. Me gustaría coordinar una reunión para probar Aló Bot en vivo.','Hi Arcova, I’d like to schedule a live demo of Aló Bot.'))
  window.dispatchEvent(new Event('arcova:lang'))
@@ -193,8 +196,7 @@ function language(en){
 }
 all('[data-lang]').forEach(b=>b.onclick=()=>{
  language(b.dataset.lang==='en')
- try{localStorage.setItem('arcova-lang',b.dataset.lang)}catch{}
- replaceURL('lang',tr('es','en'))
+ window.arcovaLocale.choose(b.dataset.lang)
 })
 $('#watch').onclick=async()=>{
  call.pause();film.showModal()
@@ -253,9 +255,7 @@ film.addEventListener('close',sync)
 film.addEventListener('toggle',sync)
 
 choose(sector)
-let saved
-try{saved=localStorage.getItem('arcova-lang')}catch{}
-language((new URLSearchParams(location.search).get('lang')||saved||'es')==='en')
+language(window.arcovaLocale.detect()==='en')
 $('.private a').onclick=()=>{$('#privada').open=true}
 if(location.hash==='#privada')$('#privada').open=true
 if(window.gsap&&window.ScrollTrigger){
