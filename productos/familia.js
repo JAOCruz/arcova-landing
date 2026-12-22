@@ -32,6 +32,11 @@
  b{display:inline-block;margin-top:12px;color:#5c22cf;font-weight:700}
  .trail{position:absolute;width:35%;left:89%;top:22%;overflow:visible;color:#8953ed}
  .cotiza .trail{transform:scaleY(-1);top:28%}
+ .future{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:0 auto 32px;color:#514b74}
+ .future span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+ .future img{width:70px;height:80px;object-fit:cover;object-position:left;mix-blend-mode:multiply}
+ .future span:last-child img{object-position:right}
+ @media(max-width:690px){.future{gap:12px}.future small{width:100%}.future span{flex-direction:column;font-size:13px}}
  .bundle{border-radius:30px;padding:32px 4%;display:flex;align-items:center;text-align:left;gap:24px;justify-content:space-between;background:radial-gradient(ellipse at bottom left,#462588,transparent 76%),#131044;color:white}
  strong{display:block;font-size:clamp(25px,2.3vw,34px)}
  .bundle p{margin:9px 0 0;color:#e0dbff;max-width:56ch}
@@ -70,6 +75,9 @@
    <div><h3>${title}</h3><p>${tr(es,eng)}</p><b>${here?tr('Volver a la demo ↑','Back to demo ↑'):tr('Explorar','Explore')+' ↗'}</b></div>
    ${i<2?'<svg class="trail" viewBox="0 0 120 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"><path d="M4 34 Q58 -9 113 32" stroke-dasharray="3 9"/><path d="M98 34l17 1 -6 -16"/></svg>':''}</a>`
   }).join('')}</nav>
+  <div class="future"><small>${tr('En preparación','In development')}</small>
+  <span><img alt="" loading="lazy" src="/productos/operaciones.jpg">${tr('Operaciones','Operations')}</span>
+  <span><img alt="" loading="lazy" src="/productos/automatizaciones.jpg">${tr('Automatizaciones','Automations')}</span></div>
   <div class="bundle"><div><strong>${tr('Integración empresarial','Business integration')}</strong>
   <p>${tr('Cuéntanos qué herramientas usas hoy. Te proponemos cómo conectarlas con los productos de Arcova y cuánto costaría.','Tell us which tools you use. We’ll show you how to connect them to Arcova products and what it would cost.')}</p></div>
   <a href="#${contact.id}">${tr('Cotizar integración','Get an integration quote')} ↗</a></div></div>`
