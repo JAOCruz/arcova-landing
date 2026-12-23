@@ -178,7 +178,21 @@ all('[data-open]').forEach(link=>link.onclick=e=>{
  $('#playerTop').scrollIntoView({behavior:'instant',block:'center'})
  play.focus({preventScroll:true})
 })
+// Fixed display reference. The published prices are denominated in DOP.
+function showCurrency(code){
+ const usd=code==='USD'
+ for(const el of all('#planes [data-dop]')){
+  const dop=Number(el.dataset.dop)
+  el.textContent=(usd?'US$':'RD$')+(usd?Math.round(dop/63.5):dop).toLocaleString('en-US')
+ }
+ for(const button of all('.aloCurrency button')){
+  button.setAttribute('aria-pressed',String(button.dataset.currency===code))
+ }
+ $('#exchangeNote').hidden=!usd
+}
+for(const button of all('.aloCurrency button'))button.onclick=()=>showCurrency(button.dataset.currency)
 function language(en){
+ showCurrency(en?'USD':'DOP')
  english=en
  document.documentElement.lang=en?'en':'es-DO'
  all('a.wordmark').forEach(link=>link.href='/?lang='+tr('es','en'))

@@ -202,18 +202,25 @@
  <span class="eyebrow" data-en="Plans · Dominican Republic">Planes · República Dominicana</span>
  <h2 id="plansTitle" data-en="How can Daniela help?">¿Qué necesita tu negocio?</h2>
  <p data-en="Choose how you’d like Daniela to serve your customers.">Elige por dónde quieres que Daniela atienda a tus clientes.</p>
+ <div class="planChoices">
  <div class="channels" role="group" aria-labelledby="plansTitle">
   <button type="button" aria-pressed="true" aria-controls="chatPlans">WhatsApp</button>
   <button type="button" aria-pressed="false" aria-controls="voicePlans" data-en="Calls">Llamadas</button>
  </div>
+ <div class="aloCurrency" role="group" aria-labelledby="currencyLabel">
+   <span id="currencyLabel" data-en="Currency">Moneda</span>
+   <button type="button" aria-pressed="true" data-currency="DOP">RD$</button>
+   <button type="button" aria-pressed="false" data-currency="USD">US$</button>
+ </div></div>
+ <p id="exchangeNote" hidden data-en="Approximate amounts in US dollars, rounded to the nearest dollar. Prices are set in Dominican pesos at a reference rate of RD$63.50 per US dollar.">Equivalentes aproximados, redondeados al dólar más cercano. Las tarifas se fijan en pesos dominicanos. Usamos una referencia de RD$63.50 por dólar.</p>
  <div id="chatPlans">
  <div class="chatTiers">
 <article><h3 data-en="Essential">Esencial</h3><p data-en="For everyday questions.">Para las preguntas de todos los días.</p>
-<strong>RD$2,900 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$7,500">Configuración RD$7,500</small>
+<strong><span data-dop="2900">RD$2,900</span> <small data-en="/ month">/ mes</small></strong><small><span data-en="Setup">Configuración</span> <span data-dop="7500">RD$7,500</span></small>
 <ul><li data-en="1,000 AI replies per month">1,000 respuestas de IA al mes</li><li data-en="Frequently asked questions">Preguntas frecuentes</li><li data-en="One workflow, such as booking requests">Un flujo, como solicitar una cita</li></ul>
 <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
 <article><h3 data-en="Pro">Pro</h3><p data-en="For orders with multiple options.">Para pedidos con varias opciones.</p>
-<strong>RD$6,900 <small data-en="/ month">/ mes</small></strong><small data-en="Setup from RD$25,000">Configuración desde RD$25,000</small>
+<strong><span data-dop="6900">RD$6,900</span> <small data-en="/ month">/ mes</small></strong><small><span data-en="Setup from">Configuración desde</span> <span data-dop="25000">RD$25,000</span></small>
 <ul><li data-en="3,000 AI replies per month">3,000 respuestas de IA al mes</li><li data-en="Catalog with sizes and variants">Catálogo con tamaños y variantes</li><li data-en="Up to three workflows and a standard dashboard">Hasta tres flujos y panel estándar</li></ul>
 <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
 <article><h3 data-en="Enterprise">Empresarial</h3><p data-en="For workflows unique to your team.">Para procesos propios de tu equipo.</p>
@@ -221,25 +228,25 @@
 <ul><li data-en="Custom usage allowance">Volumen según tu operación</li><li data-en="Custom dashboard and user roles">Panel y permisos por rol</li><li data-en="Custom documents and integrations">Documentos e integraciones a medida</li></ul>
 <a class="meeting" href="#contacto" data-en="Schedule a meeting ↗">Agendar reunión ↗</a></article>
  </div>
- <p class="chatTerms" data-en="Indicative WhatsApp pricing in Dominican pesos. Additional replies, billable Meta templates and voice service are quoted separately.">Precios orientativos de WhatsApp en pesos dominicanos. Las respuestas adicionales, las plantillas de pago de Meta y el servicio de voz se cotizan aparte.</p>
+ <p class="chatTerms" data-en="Indicative WhatsApp pricing. Additional replies, billable Meta templates and voice service are quoted separately.">Precios orientativos de WhatsApp. Las respuestas adicionales, las plantillas de pago de Meta y el servicio de voz se cotizan aparte.</p>
  </div>
  <div id="voicePlans" hidden>
  <div class="chatTiers">
  <article><h3 data-en="Essential">Esencial</h3><p data-en="About 60 calls a month.">Unas 60 llamadas al mes.</p>
- <strong>RD$5,300 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$29,500">Configuración RD$29,500</small>
+ <strong><span data-dop="5300">RD$5,300</span> <small data-en="/ month">/ mes</small></strong><small><span data-en="Setup">Configuración</span> <span data-dop="29500">RD$29,500</span></small>
  <ul><li data-en="150 minutes a month">150 minutos al mes</li><li data-en="Up to 40 products or services">Hasta 40 productos o servicios</li><li data-en="Spanish support">Atención en español</li></ul>
  <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
  <article><h3 data-en="Plus">Plus</h3><p data-en="About 140 calls a month.">Unas 140 llamadas al mes.</p>
- <strong>RD$10,400 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$49,800">Configuración RD$49,800</small>
+ <strong><span data-dop="10400">RD$10,400</span> <small data-en="/ month">/ mes</small></strong><small><span data-en="Setup">Configuración</span> <span data-dop="49800">RD$49,800</span></small>
  <ul><li data-en="350 minutes a month">350 minutos al mes</li><li data-en="Up to 100 products or services">Hasta 100 productos o servicios</li><li data-en="One module of your choice, such as scheduling">Un módulo a elegir, como Agenda</li></ul>
  <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
  <article><h3 data-en="Standard">Estándar</h3><p data-en="About 320 calls a month.">Unas 320 llamadas al mes.</p>
- <strong>RD$19,300 <small data-en="/ month">/ mes</small></strong><small data-en="Setup RD$49,800">Configuración RD$49,800</small>
+ <strong><span data-dop="19300">RD$19,300</span> <small data-en="/ month">/ mes</small></strong><small><span data-en="Setup">Configuración</span> <span data-dop="49800">RD$49,800</span></small>
  <ul><li data-en="800 minutes a month">800 minutos al mes</li><li data-en="Up to 250 products or services">Hasta 250 productos o servicios</li><li data-en="Scheduling and orders in English and Spanish">Agenda y pedidos en español e inglés</li></ul>
  <a class="meeting" href="#contacto" data-en="Request a demo ↗">Pedir demo ↗</a></article>
  </div>
- <div class="volume"><b data-en="High volume">Alto volumen</b><span data-en="2,200 minutes · Up to 3 agents">2,200 minutos · Hasta 3 agentes</span><strong data-en="RD$50,500 / month">RD$50,500 / mes</strong><small data-en="Setup from RD$118,400">Configuración desde RD$118,400</small><a class="meeting" href="#contacto" data-en="Contact us ↗">Consultar ↗</a></div>
- <p class="chatTerms" data-en="Estimates in Dominican pesos before ITBIS. Call counts assume 2.5 minutes per call. Module setup is quoted separately.">Precios aproximados en pesos dominicanos antes de ITBIS. Estimamos 2.5 minutos por llamada. La configuración de módulos se cotiza aparte.</p>
+ <div class="volume"><b data-en="High volume">Alto volumen</b><span data-en="2,200 minutes · Up to 3 agents">2,200 minutos · Hasta 3 agentes</span><strong><span data-dop="50500">RD$50,500</span> <span data-en="/ month">/ mes</span></strong><small><span data-en="Setup from">Configuración desde</span> <span data-dop="118400">RD$118,400</span></small><a class="meeting" href="#contacto" data-en="Contact us ↗">Consultar ↗</a></div>
+ <p class="chatTerms" data-en="Estimates before ITBIS. Call counts assume 2.5 minutes per call. Module setup is quoted separately.">Precios aproximados antes de ITBIS. Estimamos 2.5 minutos por llamada. La configuración de módulos se cotiza aparte.</p>
  </div>
  <a class="both" href="#contacto"><span data-en="Want both channels?">¿Quieres ambos canales?</span> <b data-en="Let’s talk ↗">Hablemos ↗</b></a>
 </section>

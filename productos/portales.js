@@ -194,6 +194,7 @@ form.onsubmit=async e=>{
  try{
  const response=await fetch('/',{method:'POST',body:new URLSearchParams(data),signal:AbortSignal.timeout(15000)})
  if(!response.ok)throw Error()
+ if(!data.get('bot-field')) window.dispatchEvent(new Event('arcova:lead'))
  statusText.textContent=t('¡Gracias! Te responderemos por correo.','Thanks! We’ll reply by email.');form.reset()
  }catch{statusText.textContent=t('No pudimos confirmar el envío. Escríbenos por correo.','Delivery unconfirmed. Please email us.')}
  finally{btn.disabled=false}

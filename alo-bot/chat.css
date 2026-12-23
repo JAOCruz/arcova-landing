@@ -101,3 +101,12 @@
 .both b{color:var(--violet)}
 .both:hover b{text-decoration:underline}
 @media(max-width:760px){.volume{flex-direction:column;align-items:flex-start}#planes .volume .meeting{margin:0}.both{gap:3px;text-align:center}}
+
+.planChoices,.aloCurrency{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.planChoices{justify-content:space-between;margin-top:22px}
+.planChoices .channels{margin-top:0}
+.aloCurrency{gap:4px;font-size:15px;font-weight:600}
+.aloCurrency #currencyLabel{margin-right:8px}
+.aloCurrency button{padding:10px 17px;border-radius:28px;background:#f2efff}
+.aloCurrency [aria-pressed=true]{background:var(--ink);color:white}
+#planes #exchangeNote{font-size:14px;line-height:1.5;color:#44466d;margin-top:14px;max-width:78ch}

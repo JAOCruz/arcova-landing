@@ -34,6 +34,7 @@ requestForm.addEventListener('submit', async event => {
    signal: controller.signal, mode: 'same-origin'
   })
   if (!response.ok) throw new Error('Submission not confirmed')
+  if (!data.get('bot-field')) window.dispatchEvent(new Event('arcova:lead'))
   requestForm.reset()
   reportRequest('sent', '¡Gracias! Recibimos tu solicitud. Te responderemos por correo.', 'Thank you! We received your request. We’ll get back to you by email.')
  } catch {
